@@ -24,6 +24,18 @@
     "sessions": 20,
     "rewards": 200,
     "destinations": 30,
-    "entrances": 30
+    "entrances": 30,
+    "platform_observations": 40,
+    "report_facts": 100,
+    "reports": 100,
+    "golden_cases": 20
+  },
+  "report_generation": {
+    "model": "llama3.2:3b",
+    "seed": 20261214,
+    "prompt_version": "courier-pt-v1",
+    "model_id": "a80c4f17acd5",
+    "limitation": "Five generated wordings reused across 100 episodes",
+    "details": "dataset/courier-reports/README.md"
   }
 }

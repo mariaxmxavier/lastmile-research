@@ -26,5 +26,6 @@
     },
     "records": "dataset/courier-activity/rewards.csv",
     "payment_authorization": false
-  }
+  },
+  "comparison_input": "dataset/courier-activity/platform-observations.csv"
 }
