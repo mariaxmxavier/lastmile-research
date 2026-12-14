@@ -38,6 +38,6 @@
     "limitation": "Five generated wordings reused across 100 episodes",
     "details": "dataset/courier-reports/README.md",
     "prompt_path": "courier-reports/prompts/courier-pt-v1.txt",
-    "prompt_sha256": "b00bdb7e987eafbd212e3ea500d3780cc7a65b35bd7c1b59c9e93d90edbfd5c7"
+    "prompt_sha256": "bb43c8dc015e3e7728a37337e2391eda078e254c15093b1fc73649d32179ab39"
   }
 }
