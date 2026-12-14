@@ -1,0 +1,1200 @@
+{
+  "schema": "last30days-report-cache/v2",
+  "run_id": "4634cb5058a94314bbbbff88ebc75bb5",
+  "topic": "Previs\u00e3o de atrasos cancelamentos e tentativas malsucedidas para entregadores de refei\u00e7\u00f5es e encomendas no Brasil",
+  "timestamp": "2026-12-14T02:01:02.543027+00:00",
+  "comparison": false,
+  "x_envelope_sha256": null,
+  "research_options": {
+    "search": null,
+    "quick": false,
+    "deep": false,
+    "mock": false,
+    "web_backend": "auto",
+    "perplexity_search_type": null,
+    "hiring_signals": false,
+    "x_handle": null,
+    "x_related": null,
+    "official_site": null,
+    "no_x_handle": null,
+    "subreddits": "ifood,deliverybrasil,antitrampo,saopaulo,brasil",
+    "dedicated_subreddits": null,
+    "devto_tags": null,
+    "tiktok_hashtags": null,
+    "tiktok_creators": null,
+    "ig_creators": null,
+    "ig_creator_feed": null,
+    "podcast_channels": null,
+    "max_results": null,
+    "max_per_source": null,
+    "max_source_fetches": null,
+    "auto_resolve": false,
+    "github_user": null,
+    "github_repo": null,
+    "ticker": null,
+    "company": null,
+    "jobs_board": null,
+    "trustpilot_domain": null,
+    "amazon_query": null,
+    "meta_ads_page": null,
+    "telegram_sources": null,
+    "competitors": null,
+    "competitors_list": null,
+    "polymarket_keywords": null,
+    "corpus_all_time": false,
+    "drill": null,
+    "employer": null,
+    "linkedin": null,
+    "email_sha256": null,
+    "corpus_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "plan": "349bd95d8699e1ada21f8b681671d6223b9de53f247389986354f00f324251dc",
+    "competitors_plan": null,
+    "config_sha256": "6fab32277029f57a54eb7b803b505c708ca0d236b1fc849de5dc346b82cdbfd6"
+  },
+  "reports": [
+    {
+      "entity": "Previs\u00e3o de atrasos cancelamentos e tentativas malsucedidas para entregadores de refei\u00e7\u00f5es e encomendas no Brasil",
+      "report": {
+        "topic": "Previs\u00e3o de atrasos cancelamentos e tentativas malsucedidas para entregadores de refei\u00e7\u00f5es e encomendas no Brasil",
+        "range_from": "2025-12-14",
+        "range_to": "2026-12-14",
+        "generated_at": "2026-12-14T02:01:02.542709+00:00",
+        "provider_runtime": {
+          "reasoning_provider": "local",
+          "planner_model": "deterministic",
+          "rerank_model": "local-score"
+        },
+        "query_plan": {
+          "intent": "factual",
+          "freshness_mode": "balanced_recent",
+          "cluster_mode": "none",
+          "raw_topic": "Previs\u00e3o de atrasos cancelamentos e tentativas malsucedidas para entregadores de refei\u00e7\u00f5es e encomendas no Brasil",
+          "subqueries": [
+            {
+              "label": "primary",
+              "search_query": "entregador iFood 99Food Keeta Rappi atraso restaurante pedido cliente ausente",
+              "ranking_query": "Que sinais antes e durante a entrega explicam atraso ou cancelamento para o entregador no Brasil?",
+              "sources": [
+                "reddit",
+                "github",
+                "hackernews",
+                "polymarket",
+                "dripstack",
+                "devto",
+                "v2ex",
+                "juejin"
+              ],
+              "weight": 0.5555555555555556
+            },
+            {
+              "label": "parcel",
+              "search_query": "entregador Uber Envios Mercado Livre Amazon Flex Shopee SPX tentativa insucesso",
+              "ranking_query": "H\u00e1 no Brasil tentativas sem sucesso, atraso, contato ou devolu\u00e7\u00e3o em entregas dessas opera\u00e7\u00f5es?",
+              "sources": [
+                "reddit",
+                "github"
+              ],
+              "weight": 0.4444444444444445
+            }
+          ],
+          "source_weights": {
+            "reddit": 0.125,
+            "hackernews": 0.125,
+            "polymarket": 0.125,
+            "github": 0.125,
+            "dripstack": 0.125,
+            "devto": 0.125,
+            "v2ex": 0.125,
+            "juejin": 0.125
+          },
+          "notes": [],
+          "person_identity_anchors": [],
+          "jobs_queries": [],
+          "podcast_channels": [],
+          "person_run": false
+        },
+        "clusters": [
+          {
+            "cluster_id": "cluster-1",
+            "title": "previs\u00e3o de atrasos",
+            "candidate_ids": [
+              "https://github.com/daigoncs/todolab/pull/76"
+            ],
+            "representative_ids": [
+              "https://github.com/daigoncs/todolab/pull/76"
+            ],
+            "sources": [
+              "github"
+            ],
+            "score": 30.604608378870672
+          }
+        ],
+        "ranked_candidates": [
+          {
+            "candidate_id": "https://github.com/daigoncs/todolab/pull/76",
+            "item_id": "GH3",
+            "source": "github",
+            "title": "previs\u00e3o de atrasos",
+            "url": "https://github.com/daigoncs/todolab/pull/76",
+            "snippet": "## Contexto\n\nCloses #\n\n## Crit\u00e9rios verificados\n\n- [ ]\n\n## Altera\u00e7\u00f5es\n\n## Verifica\u00e7\u00e3o realizada\n\n## Quality Gate\n\n## Evid\u00eancias\n\n## Riscos e pend\u00eancias",
+            "subquery_labels": [
+              "primary"
+            ],
+            "native_ranks": {
+              "primary:github": 1
+            },
+            "local_relevance": 0.36,
+            "freshness": 86,
+            "source_quality": 0.6,
+            "rrf_score": 0.001138433515482696,
+            "sources": [
+              "github"
+            ],
+            "source_items": [
+              {
+                "item_id": "GH3",
+                "source": "github",
+                "title": "previs\u00e3o de atrasos",
+                "body": "previs\u00e3o de atrasos\n## Contexto\n\nCloses #\n\n## Crit\u00e9rios verificados\n\n- [ ]\n\n## Altera\u00e7\u00f5es\n\n## Verifica\u00e7\u00e3o realizada\n\n## Quality Gate\n\n## Evid\u00eancias\n\n## Riscos e pend\u00eancias",
+                "url": "https://github.com/daigoncs/todolab/pull/76",
+                "author": "daigoncs",
+                "container": "daigoncs/todolab",
+                "published_at": "2026-11-30",
+                "date_confidence": "high",
+                "engagement": {
+                  "reactions": 0,
+                  "comments": 0
+                },
+                "relevance_hint": 0.98,
+                "why_relevant": "GitHub PR: previs\u00e3o de atrasos",
+                "snippet": "## Contexto\n\nCloses #\n\n## Crit\u00e9rios verificados\n\n- [ ]\n\n## Altera\u00e7\u00f5es\n\n## Verifica\u00e7\u00e3o realizada\n\n## Quality Gate\n\n## Evid\u00eancias\n\n## Riscos e pend\u00eancias",
+                "metadata": {
+                  "top_comments": [],
+                  "labels": [],
+                  "state": "closed",
+                  "is_pr": true,
+                  "date_is_snapshot": false,
+                  "github_search_outcome": {
+                    "state": "merged",
+                    "date": "2026-11-30"
+                  },
+                  "github_merge_actor": {
+                    "login": "MatheusDiogo17",
+                    "date": "2026-11-30",
+                    "is_bot": false
+                  },
+                  "github_search_body": "## Contexto\n\nCloses #\n\n## Crit\u00e9rios verificados\n\n- [ ]\n\n## Altera\u00e7\u00f5es\n\n## Verifica\u00e7\u00e3o realizada\n\n## Quality Gate\n\n## Evid\u00eancias\n\n## Riscos e pend\u00eancias"
+                },
+                "local_relevance": 0.36,
+                "freshness": 86,
+                "source_quality": 0.6,
+                "local_rank_score": 0.44899999999999995
+              }
+            ],
+            "rerank_score": 31.2,
+            "final_score": 30.604608378870672,
+            "explanation": "fallback-local-score",
+            "fun_score": 4.35,
+            "fun_explanation": "heuristic-fallback",
+            "cluster_id": "cluster-1",
+            "metadata": {
+              "provenance": [
+                {
+                  "source": "github",
+                  "subquery_label": "primary",
+                  "native_rank": 1,
+                  "item_id": "GH3"
+                }
+              ],
+              "range_from": "2025-12-14",
+              "range_to": "2026-12-14",
+              "rerank_provenance": "fallback",
+              "github_stars": {
+                "daigoncs/todolab": 0
+              },
+              "github_stars_observed_at": {
+                "daigoncs/todolab": "2026-12-14T02:01:02.523073+00:00"
+              }
+            }
+          }
+        ],
+        "items_by_source": {
+          "hackernews": [],
+          "devto": [],
+          "polymarket": [],
+          "github": [
+            {
+              "item_id": "GH3",
+              "source": "github",
+              "title": "previs\u00e3o de atrasos",
+              "body": "previs\u00e3o de atrasos\n## Contexto\n\nCloses #\n\n## Crit\u00e9rios verificados\n\n- [ ]\n\n## Altera\u00e7\u00f5es\n\n## Verifica\u00e7\u00e3o realizada\n\n## Quality Gate\n\n## Evid\u00eancias\n\n## Riscos e pend\u00eancias",
+              "url": "https://github.com/daigoncs/todolab/pull/76",
+              "author": "daigoncs",
+              "container": "daigoncs/todolab",
+              "published_at": "2026-11-30",
+              "date_confidence": "high",
+              "engagement": {
+                "reactions": 0,
+                "comments": 0
+              },
+              "relevance_hint": 0.98,
+              "why_relevant": "GitHub PR: previs\u00e3o de atrasos",
+              "snippet": "## Contexto\n\nCloses #\n\n## Crit\u00e9rios verificados\n\n- [ ]\n\n## Altera\u00e7\u00f5es\n\n## Verifica\u00e7\u00e3o realizada\n\n## Quality Gate\n\n## Evid\u00eancias\n\n## Riscos e pend\u00eancias",
+              "metadata": {
+                "top_comments": [],
+                "labels": [],
+                "state": "closed",
+                "is_pr": true,
+                "date_is_snapshot": false,
+                "github_search_outcome": {
+                  "state": "merged",
+                  "date": "2026-11-30"
+                },
+                "github_merge_actor": {
+                  "login": "MatheusDiogo17",
+                  "date": "2026-11-30",
+                  "is_bot": false
+                },
+                "github_search_body": "## Contexto\n\nCloses #\n\n## Crit\u00e9rios verificados\n\n- [ ]\n\n## Altera\u00e7\u00f5es\n\n## Verifica\u00e7\u00e3o realizada\n\n## Quality Gate\n\n## Evid\u00eancias\n\n## Riscos e pend\u00eancias"
+              },
+              "local_relevance": 0.36,
+              "freshness": 86,
+              "source_quality": 0.6,
+              "local_rank_score": 0.44899999999999995
+            }
+          ],
+          "v2ex": [],
+          "juejin": [],
+          "dripstack": [
+            {
+              "item_id": "DS1",
+              "source": "dripstack",
+              "title": "@PCgamma500 @AlecStapp Wrong  Uber and DoorDash and Lyft takes < 10% of total orders back to their corporate HQs",
+              "body": "@PCgamma500 @AlecStapp Wrong  Uber and DoorDash and Lyft takes < 10% of total orders back to their corporate HQs\njason",
+              "url": "https://x.com/jason/status/2132197053023355298",
+              "author": "jason",
+              "container": "twitter-jason",
+              "published_at": "2026-12-13",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 1.0,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "@PCgamma500 @AlecStapp Wrong  Uber and DoorDash and Lyft takes < 10% of total orders back to their corporate HQs\njason",
+              "metadata": {
+                "publication_slug": "twitter-jason",
+                "post_slug": "2132197053023355298",
+                "relevance_score": 100
+              },
+              "local_relevance": 0.0,
+              "freshness": 89,
+              "source_quality": 0.6,
+              "local_rank_score": 0.2225
+            },
+            {
+              "item_id": "DS2",
+              "source": "dripstack",
+              "title": "Cooked steak, eggs and steamed broccoli from @PaleoRobbie in Thailand It's like a delivery grocery store with healthy fresh whole foods, a lot of it imported and premium so more pricey but higher...",
+              "body": "Cooked steak, eggs and steamed broccoli from @PaleoRobbie in Thailand It&#39;s like a delivery grocery store with healthy fresh whole foods, a lot of it imported and premium so more pricey but higher",
+              "url": "https://x.com/levelsio/status/2131628483495543071",
+              "author": "levelsio",
+              "container": "twitter-levelsio",
+              "published_at": "2026-12-12",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.91,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "Cooked steak, eggs and steamed broccoli from @PaleoRobbie in Thailand It&#39;s like a delivery grocery store with healthy fresh whole foods, a lot of it imported and premium so more pricey but higher",
+              "metadata": {
+                "publication_slug": "twitter-levelsio",
+                "post_slug": "2131628483495543071",
+                "relevance_score": 91
+              },
+              "local_relevance": 0.0,
+              "freshness": 89,
+              "source_quality": 0.6,
+              "local_rank_score": 0.2225
+            },
+            {
+              "item_id": "DS3",
+              "source": "dripstack",
+              "title": "What the two rivals of Meituan, the Chinese food-delivery platform, disclose, and what they do not. From the paid section of my latest FlashPoint on Meituan. https://t.co/uCNCOKlfdd",
+              "body": "What the two rivals of Meituan, the Chinese food-delivery platform, disclose, and what they do not. From the paid section of my latest FlashPoint on Meituan. https://t.co/uCNCOKlfdd",
+              "url": "https://x.com/poezhao0605/status/2128051797218718057",
+              "author": "poezhao0605",
+              "container": "twitter-poezhao0605",
+              "published_at": "2026-12-02",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.6,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "What the two rivals of Meituan, the Chinese food-delivery platform, disclose, and what they do not. From the paid section of my latest FlashPoint on Meituan. https://t.co/uCNCOKlfdd",
+              "metadata": {
+                "publication_slug": "twitter-poezhao0605",
+                "post_slug": "2128051797218718057",
+                "relevance_score": 60
+              },
+              "local_relevance": 0.0,
+              "freshness": 86,
+              "source_quality": 0.6,
+              "local_rank_score": 0.215
+            },
+            {
+              "item_id": "DS4",
+              "source": "dripstack",
+              "title": "DoorDash Dispatch: Building a Lightning-Fast Delivery System",
+              "body": "In this article, we&#8217;ll look at how DoorDash Dispatch built a lightning-fast delivery system.",
+              "url": "https://blog.bytebytego.com/doordash-dispatch-building-a-lightning",
+              "author": "blog.bytebytego",
+              "container": "blog.bytebytego.com",
+              "published_at": "2026-11-23",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.59,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "Plan 2027 for more AI code while reducing CI spend (Sponsored) Next year your team will write more code with AI than ever. That means more commits, more CI and a bigger bill, unless your runners",
+              "metadata": {
+                "publication_slug": "blog.bytebytego.com",
+                "post_slug": "doordash-dispatch-building-a-lightning",
+                "relevance_score": 59
+              },
+              "local_relevance": 0.0,
+              "freshness": 85,
+              "source_quality": 0.6,
+              "local_rank_score": 0.2125
+            },
+            {
+              "item_id": "DS5",
+              "source": "dripstack",
+              "title": "@reaIityobserver no paid for in restaurant",
+              "body": "@reaIityobserver no paid for in restaurant\nnotthreadguy",
+              "url": "https://x.com/notthreadguy/status/2125301577137176932",
+              "author": "notthreadguy",
+              "container": "twitter-notthreadguy",
+              "published_at": "2026-11-24",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.55,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "@reaIityobserver no paid for in restaurant\nnotthreadguy",
+              "metadata": {
+                "publication_slug": "twitter-notthreadguy",
+                "post_slug": "2125301577137176932",
+                "relevance_score": 55
+              },
+              "local_relevance": 0.0,
+              "freshness": 85,
+              "source_quality": 0.6,
+              "local_rank_score": 0.2125
+            },
+            {
+              "item_id": "DS6",
+              "source": "dripstack",
+              "title": "This still did not help my 2-day prime delivery arrive on time. $AMZN \ud83e\udd2c\ud83e\udd2c\ud83e\udd2c",
+              "body": "This still did not help my 2-day prime delivery arrive on time. $AMZN \ud83e\udd2c\ud83e\udd2c\ud83e\udd2c\njedimarkus77",
+              "url": "https://x.com/jedimarkus77/status/2125679709614936544",
+              "author": "jedimarkus77",
+              "container": "twitter-jedimarkus77",
+              "published_at": "2026-11-25",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.54,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "This still did not help my 2-day prime delivery arrive on time. $AMZN \ud83e\udd2c\ud83e\udd2c\ud83e\udd2c\njedimarkus77",
+              "metadata": {
+                "publication_slug": "twitter-jedimarkus77",
+                "post_slug": "2125679709614936544",
+                "relevance_score": 54
+              },
+              "local_relevance": 0.0,
+              "freshness": 85,
+              "source_quality": 0.6,
+              "local_rank_score": 0.2125
+            },
+            {
+              "item_id": "DS7",
+              "source": "dripstack",
+              "title": "@seikv @alekopcom Best one you can get a 2am in Barcelona on UberEats \ud83d\ude02\ud83d\ude02\ud83d\ude02",
+              "body": "@seikv @alekopcom Best one you can get a 2am in Barcelona on UberEats \ud83d\ude02\ud83d\ude02\ud83d\ude02\nlevelsio",
+              "url": "https://x.com/levelsio/status/2123879731741548984",
+              "author": "levelsio",
+              "container": "twitter-levelsio",
+              "published_at": "2026-11-20",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.55,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "@seikv @alekopcom Best one you can get a 2am in Barcelona on UberEats \ud83d\ude02\ud83d\ude02\ud83d\ude02\nlevelsio",
+              "metadata": {
+                "publication_slug": "twitter-levelsio",
+                "post_slug": "2123879731741548984",
+                "relevance_score": 55
+              },
+              "local_relevance": 0.0,
+              "freshness": 84,
+              "source_quality": 0.6,
+              "local_rank_score": 0.21
+            },
+            {
+              "item_id": "DS8",
+              "source": "dripstack",
+              "title": "@armaniferrante Rip 7-11 diet",
+              "body": "@armaniferrante Rip 7-11 diet\nfiskantes",
+              "url": "https://x.com/fiskantes/status/2122470543144439922",
+              "author": "fiskantes",
+              "container": "twitter-fiskantes",
+              "published_at": "2026-11-16",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.49,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "@armaniferrante Rip 7-11 diet\nfiskantes",
+              "metadata": {
+                "publication_slug": "twitter-fiskantes",
+                "post_slug": "2122470543144439922",
+                "relevance_score": 49
+              },
+              "local_relevance": 0.0,
+              "freshness": 83,
+              "source_quality": 0.6,
+              "local_rank_score": 0.2075
+            },
+            {
+              "item_id": "DS10",
+              "source": "dripstack",
+              "title": "@PaulDJohnston they're buying back a DoorDash or Uber...",
+              "body": "@PaulDJohnston they're buying back a DoorDash or Uber...\njason",
+              "url": "https://x.com/jason/status/2123093218720153605",
+              "author": "jason",
+              "container": "twitter-jason",
+              "published_at": "2026-11-18",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.48,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "@PaulDJohnston they're buying back a DoorDash or Uber...\njason",
+              "metadata": {
+                "publication_slug": "twitter-jason",
+                "post_slug": "2123093218720153605",
+                "relevance_score": 48
+              },
+              "local_relevance": 0.0,
+              "freshness": 83,
+              "source_quality": 0.6,
+              "local_rank_score": 0.2075
+            },
+            {
+              "item_id": "DS9",
+              "source": "dripstack",
+              "title": "Bugs pods etc",
+              "body": "@DoorDash (DoorDash) wrote: flights may be grounded but we still deliver \ud83d\udcaf Bugs pods etc",
+              "url": "https://x.com/based16z/status/2121399584727675247",
+              "author": "based16z",
+              "container": "twitter-based16z",
+              "published_at": "2026-11-14",
+              "date_confidence": "high",
+              "engagement": {},
+              "relevance_hint": 0.47,
+              "why_relevant": "Semantic match \u2014 conceptually similar content",
+              "snippet": "@DoorDash (DoorDash) wrote: flights may be grounded but we still deliver \ud83d\udcaf Bugs pods etc",
+              "metadata": {
+                "publication_slug": "twitter-based16z",
+                "post_slug": "2121399584727675247",
+                "relevance_score": 47
+              },
+              "local_relevance": 0.0,
+              "freshness": 82,
+              "source_quality": 0.6,
+              "local_rank_score": 0.205
+            }
+          ],
+          "reddit": [
+            {
+              "item_id": "R5",
+              "source": "reddit",
+              "title": "O sonho de uma parcela dos empres\u00e1rios e lambe botas no Brasil",
+              "body": "O sonho de uma parcela dos empres\u00e1rios e lambe botas no Brasil\nTrabalhadores indianos cobertos de fuligem met\u00e1lica enquanto poliam utens\u00edlios de a\u00e7o inox sem equipamento de prote\u00e7\u00e3o ! \n\nVai por mim seria assim ou pior caso eles pudessem\nSe n\u00e3o fosse as leis do CLT, Brasileiro ia t\u00e1 \u00e9 se fudendo muito. Voc\u00eas sabem o que \u00e9 silicose?\n\n\u00c9 uma doen\u00e7a causada pela destrui\u00e7\u00e3o dos alv\u00e9olos pulmonares pela aspira\u00e7\u00e3o de micropart\u00edculas seja do que for.\n\n\u00c9 uma doen\u00e7a de progress\u00e3o lenta, leva anos pra come\u00e7ar a sentir os sintomas, mas \u00e9 irrevers\u00edvel. Mesmo com a lei \u00e1urea ainda h\u00e1 escravos, imagina se n\u00e3o tivesse",
+              "url": "https://www.reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/",
+              "container": "antitrampo",
+              "published_at": "2026-12-10",
+              "date_confidence": "high",
+              "engagement": {
+                "score": 288,
+                "num_comments": 26
+              },
+              "relevance_hint": 0.14,
+              "why_relevant": "Reddit listing (arctic-shift)",
+              "snippet": "Se n\u00e3o fosse as leis do CLT, Brasileiro ia t\u00e1 \u00e9 se fudendo muito. Voc\u00eas sabem o que \u00e9 silicose?\n\n\u00c9 uma doen\u00e7a causada pela destrui\u00e7\u00e3o dos alv\u00e9olos pulmonares pela aspira\u00e7\u00e3o de micropart\u00edculas seja do que for.\n\n\u00c9 uma doen\u00e7a de progress\u00e3o lenta, leva anos pra come\u00e7ar a sentir os sintomas, mas \u00e9 irrevers\u00edvel. Mesmo com a lei \u00e1urea ainda h\u00e1 escravos, imagina se n\u00e3o tivesse",
+              "metadata": {
+                "top_comments": [
+                  {
+                    "score": 124,
+                    "date": "2026-12-10",
+                    "author": "Inside-Nebula-3066",
+                    "excerpt": "Se n\u00e3o fosse as leis do CLT, Brasileiro ia t\u00e1 \u00e9 se fudendo muito.",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19tw1auvrpi6a/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 65,
+                    "date": "2026-12-10",
+                    "author": "Bororo-man",
+                    "excerpt": "Voc\u00eas sabem o que \u00e9 silicose?\n\n\u00c9 uma doen\u00e7a causada pela destrui\u00e7\u00e3o dos alv\u00e9olos pulmonares pela aspira\u00e7\u00e3o de micropart\u00edculas seja do que for.\n\n\u00c9 uma doen\u00e7a de progress\u00e3o lenta, leva anos pra come\u00e7ar a sentir os sintomas, mas \u00e9 irrevers\u00edvel.",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19tw1w7qjtykg/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 50,
+                    "date": "2026-12-10",
+                    "author": "kandier",
+                    "excerpt": "Mesmo com a lei \u00e1urea ainda h\u00e1 escravos, imagina se n\u00e3o tivesse",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19tw1nhe0ubsz/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 19,
+                    "date": "2026-12-10",
+                    "author": "MaxinRudy",
+                    "excerpt": "Claro que n\u00e3o. S\u00f3 ver os Estados Unidos.\n\nL\u00e1 eles nao tem sal\u00e1rio minimo, \u00e9 o quanto vc trabalha. Aqui no Brasil, gra\u00e7as a isso, eu nao tenho a oportunidade de trabalhar no Wal-Mart e morar no meu carro que ta no estacionamento.\n\n/s pra quem achar que \u00e9 serio",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19txb1nnom9ts/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 16,
+                    "date": "2026-12-10",
+                    "author": "AlarmedNebula5",
+                    "excerpt": "Se n\u00e3o fossem as leis trabalhistas eu realmente n\u00e3o sei como seria esse pa\u00eds",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19tw57ogxza68/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 16,
+                    "date": "2026-12-10",
+                    "author": "Belonick",
+                    "excerpt": "Sonho molhado da burguesia brasileira.",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19tw6sewidlc1/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 15,
+                    "date": "2026-12-10",
+                    "author": "Discopandda",
+                    "excerpt": "Sempre q eu vejo empres\u00e1rio reclamando de direito trabalhista em penso nas condi\u00e7\u00f5es de trabalho da \u00cdndia, da China de uns 20 anos atr\u00e1s ou de qualquer outro pa\u00eds de terceiro mundo explorado.",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19twdd0rkilvk/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 13,
+                    "date": "2026-12-10",
+                    "author": "Tulike",
+                    "excerpt": "\u00c9 s\u00f3 depois ir tirar os metais pesados pelo p\u00e9 que o funcion\u00e1rio t\u00e1 novo\n\n>!\\\\s se n\u00e3o foi \u00f3bvio!<",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19twom9379t8i/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 12,
+                    "date": "2026-12-10",
+                    "author": "Lazy-Inside9789",
+                    "excerpt": "E ainda tem energ\u00famenos que defendem o Bolsopr\u00f3prio, esse imbecil tentou acabar com a comiss\u00e3o tripartite. Trabalhou e conseguiu diminuir o tamanho do SESMT para agradar aos patr\u00f5es! Como \u00e9 f\u00e1cil ser da extrema-direita no Brasil. Que v\u00eddeo lament\u00e1vel!",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19tw3o9kx0cas/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 7,
+                    "date": "2026-12-10",
+                    "author": "Evening_Childhood205",
+                    "excerpt": "P\u00f4, da\u00ed compensa n\u00e9. Me ajeita uma entrevista que eu t\u00f4 precisando de dinheiro. Q se foda se eu vou morrer de silicose antes dos 40.",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19twrdxynw1mo/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 6,
+                    "date": "2026-12-10",
+                    "author": "TheFloatingSoap",
+                    "excerpt": "E pra quem nunca jogou boia ou afunda, como o corpo em m\u00e9dia \u00e9 composto de 60% \u00e1gua, os metais pesados descem para o p\u00e9 e voc\u00ea tira por debaixo da unha. (da\u00ed que vem aquela sujeira que voc\u00ea n\u00e3o limpa tem 1 m\u00eas)\n\n/s",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19twrx8yjchmt/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 5,
+                    "date": "2026-12-11",
+                    "author": "Joji_ikita",
+                    "excerpt": "20 anos atr\u00e1s ?? N\u00e3o precisa ir t\u00e3o longe n\u00e3o",
+                    "url": "https://reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/19txvbl4czebo/",
+                    "depth": 1,
+                    "is_uploader": false
+                  }
+                ],
+                "comment_insights": [
+                  "Se n\u00e3o fosse as leis do CLT, Brasileiro ia t\u00e1 \u00e9 se fudendo muito.",
+                  "Voc\u00eas sabem o que \u00e9 silicose?\n\n\u00c9 uma doen\u00e7a causada pela destrui\u00e7\u00e3o dos alv\u00e9olos pulmonares pela aspira\u00e7\u00e3o de micropart\u00edculas seja do que for.",
+                  "Mesmo com a lei \u00e1urea ainda h\u00e1 escravos, imagina se n\u00e3o tivesse",
+                  "Claro que n\u00e3o. S\u00f3 ver os Estados Unidos.\n\nL\u00e1 eles nao tem sal\u00e1rio minimo, \u00e9 o quanto vc trabalha.",
+                  "Se n\u00e3o fossem as leis trabalhistas eu realmente n\u00e3o sei como seria esse pa\u00eds",
+                  "Sonho molhado da burguesia brasileira.",
+                  "Sempre q eu vejo empres\u00e1rio reclamando de direito trabalhista em penso nas condi\u00e7\u00f5es de trabalho da \u00cdndia, da China de uns 20 anos atr\u00e1s ou de qualque..."
+                ],
+                "post_author": "Remote_Travel_982",
+                "engagement_source": "arctic"
+              },
+              "local_relevance": 0.24,
+              "freshness": 88,
+              "engagement_score": 59,
+              "source_quality": 0.6,
+              "local_rank_score": 0.435
+            },
+            {
+              "item_id": "R2",
+              "source": "reddit",
+              "title": "Por que no Brasil fazer o consumidor de trouxa nunca \u00e9 ilegal?",
+              "body": "Por que no Brasil fazer o consumidor de trouxa nunca \u00e9 ilegal?\nFui num lugar que se intitula \"cidade do boi\" e comprei uns 10kg dessa desgra\u00e7a da foto a\u00ed pra fazer churrasco. Estava barato demais para ser picanha mas como l\u00e1 de fato a carne \u00e9 bem mais barato, n\u00e3o estranhei.\n\n  \nFui descobrir hoje que \u00e9 cox\u00e3o duro de p\u00e9ssima qualidade, dura pra desgra\u00e7a, nem na press\u00e3o n\u00e3o cozinha, e um sabor que embora n\u00e3o era fosse de carne estragada n\u00e3o me parece ser de carne de boa proced\u00eancia.\n\n  \nA\u00ed fiquei puto pensando nisso e nos \"preparado sabor xxx\" que a gente tem j\u00e1 com iogurte, mussarela, doces os mais variados, leite em p\u00f3 e Deus sabe mais o qu\u00ea.\n\n  \nPor que no Brasil \u00e9 essa zona?\nN\u00e3o \u00e9 algo espec\u00edfico do Brasil, isso \u00e9 uma tend\u00eancia mundial da ind\u00fastria aliment\u00edcia. O Brasil minimamente tem uma legisla\u00e7\u00e3o que nos protege como consumidores. Mas \u00e9 foda lutar contra o lobby de Nestle e afins.\n\n  \nDenuncia no Procon da sua regi\u00e3o. Dependendo de onde for, funciona E voc\u00ea abriu uma reclama\u00e7\u00e3o no Procon ou foi no mercado onde comprou para devolver? Tem que atacar onde d\u00f3i o bolso desse povo. Inclusive vira e mexe alguma decis\u00e3o do Procon vai parar na p\u00e1gina principal do Reddit (Lembro da multa que aplicaram na Apple sobre a quest\u00e3o de carregadores) e os gringos ficam de xereca com o nosso padr\u00e3o.\n\nhttps://preview.redd.it/715p12t5hapg1.png?width=692&format=png&auto=webp&s=167b933e029aca4403c953e113cdda9bb27b458f",
+              "url": "https://www.reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/",
+              "container": "brasil",
+              "published_at": "2026-03-15",
+              "date_confidence": "high",
+              "engagement": {
+                "score": 636,
+                "num_comments": 194
+              },
+              "relevance_hint": 0.14,
+              "why_relevant": "Reddit listing (arctic-shift)",
+              "snippet": "N\u00e3o \u00e9 algo espec\u00edfico do Brasil, isso \u00e9 uma tend\u00eancia mundial da ind\u00fastria aliment\u00edcia. O Brasil minimamente tem uma legisla\u00e7\u00e3o que nos protege como consumidores. Mas \u00e9 foda lutar contra o lobby de Nestle e afins.\n\n  \nDenuncia no Procon da sua regi\u00e3o. Dependendo de onde for, funciona E voc\u00ea abriu uma reclama\u00e7\u00e3o no Procon ou foi no mercado onde comprou para devolver? Tem que atacar onde d\u00f3i o bolso desse povo. Inclusive vira e mexe alguma decis\u00e3o do Procon vai parar na p\u00e1gina principal do Reddit (Lembro da multa que aplicaram na Apple sobre a quest\u00e3o de carregadores) e os gringos ficam de xereca com o nosso padr\u00e3o.\n\nhttps://preview.redd.it/715p12t5hapg1.png?width=692&format=png&auto=webp&s=167b933e029aca4403c953e113cdda9bb27b458f",
+              "metadata": {
+                "top_comments": [
+                  {
+                    "score": 377,
+                    "date": "2026-03-15",
+                    "author": "LargeSector",
+                    "excerpt": "N\u00e3o \u00e9 algo espec\u00edfico do Brasil, isso \u00e9 uma tend\u00eancia mundial da ind\u00fastria aliment\u00edcia. O Brasil minimamente tem uma legisla\u00e7\u00e3o que nos protege como consumidores. Mas \u00e9 foda lutar contra o lobby de Nestle e afins.\n\n  \nDenuncia no Procon da sua regi\u00e3o. Dependendo de onde for, funciona",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oane5n9/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 347,
+                    "date": "2026-03-15",
+                    "author": "dokazin",
+                    "excerpt": "E voc\u00ea abriu uma reclama\u00e7\u00e3o no Procon ou foi no mercado onde comprou para devolver? Tem que atacar onde d\u00f3i o bolso desse povo.",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oanegig/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 249,
+                    "date": "2026-03-15",
+                    "author": "vvarmbruster",
+                    "excerpt": "Inclusive vira e mexe alguma decis\u00e3o do Procon vai parar na p\u00e1gina principal do Reddit (Lembro da multa que aplicaram na Apple sobre a quest\u00e3o de carregadores) e os gringos ficam de xereca com o nosso padr\u00e3o.\n\nhttps://preview.redd.it/715p12t5hapg1.png?width=692&format=png&auto=webp&s=167b933e029aca4403c953e113cdda9bb27b458f",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oanklr3/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 139,
+                    "date": "2026-03-16",
+                    "author": "Gnawzitto",
+                    "excerpt": "J\u00e1 come\u00e7a a ficar estranho quando fala de carne desse tipo congelada. Nada contra voc\u00ea, mas n\u00e3o espere muito quando for assim",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oaoax9i/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 109,
+                    "date": "2026-03-15",
+                    "author": "SineMemoria",
+                    "excerpt": "https://preview.redd.it/iytekw9lgapg1.jpeg?width=1080&format=pjpg&auto=webp&s=5b9b225dca1832e5b9ff074278a07d9945dd818b\n\n[https://oglobo.globo.com/economia/noticia/2023/03/nova-oferta-de-picanha-fatiada-bovina-em-supermercado-viraliza-entenda-polemica.ghtml](https://oglobo.globo.com/economia/noticia/2023/03/nova-oferta-de-picanha-fatiada-bovina-em-supermercado-viraliza-entenda-polemica.ghtml)",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oank0pr/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 95,
+                    "date": "2026-03-15",
+                    "author": "Careful-Ad4949",
+                    "excerpt": "N\u00e3o, eu peguei essa carne l\u00e1 em MG e trouxe pra SP, descongelei ela hoje p\u00f4.\n\n\nPosso reclamar no procon mas devolver n\u00e3o tem jeito",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oanh1sw/",
+                    "depth": 1,
+                    "is_uploader": true
+                  },
+                  {
+                    "score": 95,
+                    "date": "2026-03-15",
+                    "author": "LucasNapolit",
+                    "excerpt": "Em 99% do mundo capitalista, fazer o consumidora de trouxa n\u00e3o \u00e9 ilegal (se p\u00e1 duvido q seja nos pa\u00edses que n\u00e3o s\u00e3o capitalistas tbm).\n\nAli\u00e1s... O Brasil \u00e9 razoavelmente melhor que muito pa\u00eds rico, que sequer tem c\u00f3digos de defesa do consumidor, muita menos \u00f3rg\u00e3os especializados em defender consumidores.\n\nQuem vive, ou j\u00e1 viveu, no exterior sabe muito bem que os absurdos que existem por a\u00ed.",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oanf5tp/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 62,
+                    "date": "2026-03-16",
+                    "author": "montecristocount",
+                    "excerpt": "Uma vez eu engasguei bebendo \u00e1gua quando chamaram ele de Celso Cudebaiano",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oao08fs/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 62,
+                    "date": "2026-03-16",
+                    "author": "randomplayer2001",
+                    "excerpt": "Vamos torcer para a carne que o OP comprou n\u00e3o seja de 2023....",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oanymat/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 40,
+                    "date": "2026-03-16",
+                    "author": "Zepp_BR",
+                    "excerpt": "Essa imagem do Bosta Russomano kkkkkkkk",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oanz8z2/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 39,
+                    "date": "2026-03-16",
+                    "author": "nyxdk",
+                    "excerpt": "Cara, eu entendo e concordo que n\u00e3o d\u00e1 pra esperar muita coisa de um corte congelado para esse tipo de carne. Mas a quest\u00e3o que a gente precisa refletir \u00e9: ser\u00e1 mesmo que a gente deveria precisar saber disso e ter essa preocupa\u00e7\u00e3o? N\u00e3o t\u00e1 certo.",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oaq8p2x/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 37,
+                    "date": "2026-03-15",
+                    "author": "venancio30",
+                    "excerpt": "Po, vamo ser honesto, esse adesivo ai \u00e9 pra ser um alerta muito grande que tinha coisa errada",
+                    "url": "https://reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/oandm6f/",
+                    "depth": 0,
+                    "is_uploader": false
+                  }
+                ],
+                "comment_insights": [
+                  "N\u00e3o \u00e9 algo espec\u00edfico do Brasil, isso \u00e9 uma tend\u00eancia mundial da ind\u00fastria aliment\u00edcia.",
+                  "E voc\u00ea abriu uma reclama\u00e7\u00e3o no Procon ou foi no mercado onde comprou para devolver? Tem que atacar onde d\u00f3i o bolso desse povo.",
+                  "Inclusive vira e mexe alguma decis\u00e3o do Procon vai parar na p\u00e1gina principal do Reddit (Lembro da multa que aplicaram na Apple sobre a quest\u00e3o de carr...",
+                  "J\u00e1 come\u00e7a a ficar estranho quando fala de carne desse tipo congelada. Nada contra voc\u00ea, mas n\u00e3o espere muito quando for assim",
+                  "https://preview.redd.it/iytekw9lgapg1.jpeg?width=1080&format=pjpg&auto=webp&s=5b9b225dca1832e5b9ff074278a07d9945dd818b\n\n[https://oglobo.",
+                  "N\u00e3o, eu peguei essa carne l\u00e1 em MG e trouxe pra SP, descongelei ela hoje p\u00f4.\n\n\nPosso reclamar no procon mas devolver n\u00e3o tem jeito",
+                  "Em 99% do mundo capitalista, fazer o consumidora de trouxa n\u00e3o \u00e9 ilegal (se p\u00e1 duvido q seja nos pa\u00edses que n\u00e3o s\u00e3o capitalistas tbm)."
+                ],
+                "post_author": "Careful-Ad4949",
+                "engagement_source": "arctic"
+              },
+              "local_relevance": 0.26,
+              "freshness": 29,
+              "engagement_score": 75,
+              "source_quality": 0.6,
+              "local_rank_score": 0.3165
+            },
+            {
+              "item_id": "R2",
+              "source": "reddit",
+              "title": "Quem rouba uma figurinha n\u00e3o tem moral para falar de corrup\u00e7\u00e3o",
+              "body": "Quem rouba uma figurinha n\u00e3o tem moral para falar de corrup\u00e7\u00e3o\nSe voc\u00ea faz isso e, ao mesmo tempo, reclama de pol\u00edtico corrupto, de esc\u00e2ndalo no INSS, de desvio de verba p\u00fablica ou de qualquer outro caso de corrup\u00e7\u00e3o, voc\u00ea est\u00e1 sendo hip\u00f3crita.\n\n\n\"Ah, mas \u00e9 s\u00f3 uma figurinha.\"\n\n\n\"Ah, mas a empresa \u00e9 bilion\u00e1ria.\"\n\n\n\"Ah, mas o preju\u00edzo \u00e9 pequeno.\"\n\n\nN\u00e3o importa.\n\n\nVoc\u00ea pegou um produto que n\u00e3o era seu, danificou ele para tirar algo que n\u00e3o pagou para ter. O nome disso continua sendo desonestidade.\n\n\nE \u00e9 justamente essa mentalidade que eu acho mais preocupante. A ideia de que roubar \u00e9 errado apenas quando o valor \u00e9 alto ou quando \u00e9 o outro que faz.\n\n\nN\u00e3o. O princ\u00edpio \u00e9 exatamente o mesmo.\n\n\nA diferen\u00e7a entre quem destr\u00f3i uma garrafa para pegar uma figurinha e quem participa de um grande esquema de corrup\u00e7\u00e3o n\u00e3o \u00e9 moral. \u00c9 de escala e oportunidade.\n\n\nPorque, se a sua honestidade desaparece por causa de uma figurinha de um real, ent\u00e3o o problema n\u00e3o \u00e9 o valor. O problema \u00e9 o car\u00e1ter.\n\n\nDepois as pessoas perguntam por que certas campanhas deixam de existir no Brasil.\n\n\nTalvez porque algumas empresas descubram que n\u00e3o d\u00e1 para fazer certas a\u00e7\u00f5es quando parte das pessoas acha normal causar preju\u00edzo para levar vantagem em algo t\u00e3o pequeno.\n\n\nE, sinceramente, quem \u00e9 desonesto por uma figurinha n\u00e3o pode subir em um pedestal moral para apontar o dedo para corruptos. Pode at\u00e9 reclamar do tamanho do roubo, mas n\u00e3o do princ\u00edpio. Porque o princ\u00edpio \u00e9 exatamente o mesmo.\n\nVoc\u00ea s\u00f3 n\u00e3o roubou milh\u00f5es ainda, por pura falta de oportunidade. Hip\u00f3crita! \n\n\nLink: https://economia.uol.com.br/noticias/redacao/2026/06/11/coca-cola---figurinha-da-copa.ghtm\nMas eu achei uma grande falha de marketing, o ideal era voc\u00ea juntar tampinhas, r\u00f3tulos como era antigamente a\u00ed voc\u00ea trocava no propio estabelecimento por algo da coca cola como antigamente.\n\nA ideia de marketing foi p\u00e9ssima, antes era dessa forma justamente pra evitar isso. Cara \u00e9  muito errado a gelera roubar as coisas de outras pessoas. \n\nDito isso pau no cu da coca-cola, eu n\u00e3o  vou ficar triste por uma empresa desse tamanho com um prejuizo minusculo, sendo que o contrato da copa saiu pela bagatela de 2bi dolares.\n\nPor mim a coca desaparece junto com o deservi\u00e7o que ela oferece ao mundo. n\u00e3o mesmo, vergonhoso isso de roubar r\u00f3tulos",
+              "url": "https://www.reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/",
+              "container": "brasil",
+              "published_at": "2026-06-15",
+              "date_confidence": "high",
+              "engagement": {
+                "score": 664,
+                "num_comments": 276
+              },
+              "relevance_hint": 0.14,
+              "why_relevant": "Reddit listing (arctic-shift)",
+              "snippet": "Mas eu achei uma grande falha de marketing, o ideal era voc\u00ea juntar tampinhas, r\u00f3tulos como era antigamente a\u00ed voc\u00ea trocava no propio estabelecimento por algo da coca cola como antigamente.\n\nA ideia de marketing foi p\u00e9ssima, antes era dessa forma justamente pra evitar isso. Cara \u00e9  muito errado a gelera roubar as coisas de outras pessoas. \n\nDito isso pau no cu da coca-cola, eu n\u00e3o  vou ficar triste por uma empresa desse tamanho com um prejuizo minusculo, sendo que o contrato da copa saiu pela bagatela de 2bi dolares.\n\nPor mim a coca desaparece junto com o deservi\u00e7o que ela oferece ao mundo. n\u00e3o mesmo, vergonhoso isso de roubar r\u00f3tulos",
+              "metadata": {
+                "top_comments": [
+                  {
+                    "score": 380,
+                    "date": "2026-06-16",
+                    "author": "sulakevinicius",
+                    "excerpt": "Mas eu achei uma grande falha de marketing, o ideal era voc\u00ea juntar tampinhas, r\u00f3tulos como era antigamente a\u00ed voc\u00ea trocava no propio estabelecimento por algo da coca cola como antigamente.\n\nA ideia de marketing foi p\u00e9ssima, antes era dessa forma justamente pra evitar isso.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw4a2v/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 107,
+                    "date": "2026-06-16",
+                    "author": "hystericalhurricane",
+                    "excerpt": "Cara \u00e9  muito errado a gelera roubar as coisas de outras pessoas. \n\nDito isso pau no cu da coca-cola, eu n\u00e3o  vou ficar triste por uma empresa desse tamanho com um prejuizo minusculo, sendo que o contrato da copa saiu pela bagatela de 2bi dolares.\n\nPor mim a coca desaparece junto com o deservi\u00e7o que ela oferece ao mundo.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw7z5m/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 102,
+                    "date": "2026-06-15",
+                    "author": "luyd_ag",
+                    "excerpt": "n\u00e3o mesmo, vergonhoso isso de roubar r\u00f3tulos",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw0hiy/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 63,
+                    "date": "2026-06-16",
+                    "author": "Key-Sense-5239",
+                    "excerpt": "Mas j\u00e1 \u00e9 meio que um consenso de marketing que as pessoas s\u00e3o ego\u00edstas e ir\u00e3o burlar o sistema se n\u00e3o tiver puni\u00e7\u00e3o. Quando voc\u00ea faz um projeto de marketing isso tem que estar previsto de forma antecipada exatamente para prevenir danos \u00e0 empresa. N\u00e3o \u00e9 um conceito avan\u00e7ado na \u00e1rea, pelo contr\u00e1rio.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orwf09u/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 59,
+                    "date": "2026-06-16",
+                    "author": "kirbyz",
+                    "excerpt": "S\u00f3 uma corre\u00e7\u00e3o: Obviamente os furtos acontecem, mas a Coca recolhe as garrafas porque a venda sem r\u00f3tulos \u00e9 proibida. De acordo com o Meio e Mensagem, ainda sim a a\u00e7\u00e3o \u00e9 positivo pra marca.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw6lcp/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 53,
+                    "date": "2026-06-16",
+                    "author": "casanovasp",
+                    "excerpt": "mas ai tem 2 problemas que n\u00e3o \u00e9 culpa do marketing, o primeiro \u00e9 as pessoas serem ladronas e mal carater, e a segunda \u00e9 que o intuito era viabilizar e tirar essa necessidade do estabelecimento controlar isso, porque se aconteceu dessa forma imagina se os funcionarios n\u00e3o roubaria tambem, no fim a culpa \u00e9 de quem roubou e n\u00e3o da empresa em pensar que as pessoas que tanto acusa deputados e",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orwcq17/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 49,
+                    "date": "2026-06-15",
+                    "author": "Thin-Limit7697",
+                    "excerpt": "O ignorante n\u00e3o se limita a roubar r\u00f3tulos de garrafa por pondera\u00e7\u00f5es morais, e sim por n\u00e3o ter poder para roubar mais do que isso.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw1qc0/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 47,
+                    "date": "2026-06-15",
+                    "author": "Codornoso",
+                    "excerpt": "Cara, eu me recuso a acreditar que isso \u00e9 verdade.\n\n\u00c0s vezes eu quero acreditar que somos melhores que isso, mas o esp\u00edrito de \"Levei Vantagem\" \u00e9 muito forte",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw0c2s/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 47,
+                    "date": "2026-06-16",
+                    "author": "InterestOwn-1",
+                    "excerpt": "O pior \u00e9 a gin\u00e1stica mental que fazem para justificar que n\u00e3o \u00e9 roubo.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw3l14/",
+                    "depth": 1,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 37,
+                    "date": "2026-06-16",
+                    "author": "IdlingEngineer",
+                    "excerpt": "KKKKKKKKKKKK\n\nParece meu professor imbecil de ed. f\u00edsica que falava \"quem rouba uma bala rouba um banco\".\n\nO mesmo cara que ficava se esfregando de pau duro nas alunas.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw32lo/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 33,
+                    "date": "2026-06-15",
+                    "author": "ChorandoNaPapuda",
+                    "excerpt": "Tem sim, n\u00e3o d\u00e1 para comparar um miser\u00e1vel ignorante roubando r\u00f3tulo de garrafa com um miser\u00e1vel ganancioso desviando fundos e prejudicando outras pessoas.",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orw0k9q/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 33,
+                    "date": "2026-06-16",
+                    "author": "Effective_Ad4061",
+                    "excerpt": "Se n\u00e3o me engano na copa de 2022 fizeram a mesma coisa, figurinha no verso do r\u00f3tulo, as pessoas roubaram igual.\n\nLembro da copa de 2014 na \u00e9poca que meus pais tinham uma lanchonete, a coca distribuiu um \"box\" com chaveiros sortidos em formato de garrafa de vidro estilizados com as bandeiras das sele\u00e7\u00f5es participantes, n\u00e3o lembro como funcionava a promo\u00e7\u00e3o, mas lembro que peguei uns 3 pacotinhos",
+                    "url": "https://reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/orwqhcq/",
+                    "depth": 1,
+                    "is_uploader": false
+                  }
+                ],
+                "comment_insights": [
+                  "Mas eu achei uma grande falha de marketing, o ideal era voc\u00ea juntar tampinhas, r\u00f3tulos como era antigamente a\u00ed voc\u00ea trocava no propio estabelecimento...",
+                  "Cara \u00e9  muito errado a gelera roubar as coisas de outras pessoas.",
+                  "n\u00e3o mesmo, vergonhoso isso de roubar r\u00f3tulos",
+                  "Mas j\u00e1 \u00e9 meio que um consenso de marketing que as pessoas s\u00e3o ego\u00edstas e ir\u00e3o burlar o sistema se n\u00e3o tiver puni\u00e7\u00e3o.",
+                  "S\u00f3 uma corre\u00e7\u00e3o: Obviamente os furtos acontecem, mas a Coca recolhe as garrafas porque a venda sem r\u00f3tulos \u00e9 proibida.",
+                  "mas ai tem 2 problemas que n\u00e3o \u00e9 culpa do marketing, o primeiro \u00e9 as pessoas serem ladronas e mal carater, e a segunda \u00e9 que o intuito era viabilizar...",
+                  "O ignorante n\u00e3o se limita a roubar r\u00f3tulos de garrafa por pondera\u00e7\u00f5es morais, e sim por n\u00e3o ter poder para roubar mais do que isso."
+                ],
+                "post_author": "blacktiger_18",
+                "engagement_source": "arctic"
+              },
+              "local_relevance": 0.17,
+              "freshness": 50,
+              "engagement_score": 76,
+              "source_quality": 0.6,
+              "local_rank_score": 0.3115
+            },
+            {
+              "item_id": "R4",
+              "source": "reddit",
+              "title": "D\u00favida real sobre abertura de MEI para come\u00e7ar no iFood",
+              "body": "D\u00favida real sobre abertura de MEI para come\u00e7ar no iFood\n[](https://www.reddit.com/r/empreendedorismo/?f=flair_name%3A%22Ajuda%22)Pessoal, queria ouvir a opini\u00e3o de quem j\u00e1 passou por isso ou entende bem do assunto.\n\nEstou planejando iniciar um neg\u00f3cio de espetinho (churrasco) no iFood, come\u00e7ando bem simples, focado em validar demanda antes de dar passos maiores. A ideia inicial \u00e9 trabalhar s\u00f3 com o b\u00e1sico de espetinhos + alguns combos, sem nada gourmetizado.\n\nHoje o cen\u00e1rio \u00e9 o seguinte:\n\n\u2022 J\u00e1 tenho dois fornecedores de espetinho definidos, mas ainda vou testar a qualidade\n\n\u2022 Se n\u00e3o atenderem, penso em comprar a carne, temperar e espetar por conta pr\u00f3pria\n\n\u2022 O teste inicial seria feito com uma churrasqueira pequena que j\u00e1 tenho (bem piloto mesmo)\n\n\u2022 A ideia \u00e9 validar demanda no iFood primeiro\n\n\u2022 S\u00f3 depois, se o neg\u00f3cio crescer, pensar em algo f\u00edsico\n\nMinha grande d\u00favida est\u00e1 na abertura do MEI.\n\nEu sei que:\n\n    \u2022Para vender no iFood, preciso ter um MEI\n    \n    \u2022Abrindo o MEI, j\u00e1 come\u00e7a a obriga\u00e7\u00e3o de pagar o DAS mensal\n    \n    \u2022E eu ainda estou na fase de testes e valida\u00e7\u00e3o, sem saber se a demanda vai se confirmar\n\nEnt\u00e3o fico nesse dilema:\n\n\ud83d\udc49 Abrir o MEI logo no in\u00edcio, mesmo antes de validar totalmente o neg\u00f3cio?\n\n\ud83d\udc49 Ou existe alguma estrat\u00e9gia melhor para esse momento inicial, pensando em reduzir risco e custo fixo?\n\nQueria ouvir de voc\u00eas:\n\n\u2022 Quem j\u00e1 passou por isso, o que faria diferente hoje?\n\n\u2022 Vale a pena abrir o MEI logo ou esperar algum marco espec\u00edfico?\n\n\u2022 Existe algo que normalmente a gente s\u00f3 percebe depois que j\u00e1 est\u00e1 rodando?\n\nA d\u00favida se resume a uma pergunta s\u00f3:\n\n\ud83d\udc49 vale a pena abrir o MEI apenas para esse primeiro m\u00eas de teste no iFood, mesmo sem saber ainda se a demanda vai se confirmar?\n\nS\u00f3 complementando a d\u00favida, para ficar mais claro o contexto:\n\nHoje o principal ponto \u00e9 que o iFood exige CNPJ/MEI para iniciar a opera\u00e7\u00e3o, e como estou justamente na fase de teste e valida\u00e7\u00e3o, isso acaba sendo o fator que gera a d\u00favida sobre abrir o MEI j\u00e1 no primeiro m\u00eas.\n\nSe algu\u00e9m conhecer outros aplicativos ou plataformas que funcionem de forma parecida com o iFood \u2014 ou seja:\n\no cliente v\u00ea o card\u00e1pio\n\nfaz o pedido pelo app\n\ne h\u00e1 integra\u00e7\u00e3o com entrega\n\nmas que n\u00e3o exijam CNPJ logo de in\u00edcio, isso ajudaria bastante nesse momento de teste.\n\nA ideia agora \u00e9 conseguir colocar o produto no mercado, validar demanda real de delivery e entender se o modelo se sustenta, antes de estruturar tudo de forma definitiva.\n\nSe algu\u00e9m tiver recomenda\u00e7\u00e3o de apps, marketplaces, solu\u00e7\u00f5es locais ou at\u00e9 experi\u00eancias alternativas para esse tipo de valida\u00e7\u00e3o inicial, vai ser muito bem-vindo \ud83d\ude4f\nRecomendo ir logo pro MEI se poss\u00edvel, pois essa movimenta\u00e7\u00e3o toda no seu CPF tem potencial incr\u00edvel de te dar problema l\u00e1 na frente.\n\nVai no MEI, paga seu DAS, valida o seu neg\u00f3cio e quando escalar, voc\u00ea migra. \n\nSei que o limite \u00e9 baixo, mas por enquanto, \u00e9 o melhor que posso recomendar pra voc\u00ea n\u00e3o tomar um susto do Le\u00e3o de cara no seu CPF.",
+              "url": "https://www.reddit.com/r/deliverybrasil/comments/1px7cs7/d\u00favida_real_sobre_abertura_de_mei_para_come\u00e7ar_no/",
+              "container": "deliverybrasil",
+              "published_at": "2025-12-27",
+              "date_confidence": "high",
+              "engagement": {
+                "score": 7,
+                "num_comments": 0
+              },
+              "relevance_hint": 0.14,
+              "why_relevant": "Reddit listing (arctic-shift)",
+              "snippet": "Recomendo ir logo pro MEI se poss\u00edvel, pois essa movimenta\u00e7\u00e3o toda no seu CPF tem potencial incr\u00edvel de te dar problema l\u00e1 na frente.\n\nVai no MEI, paga seu DAS, valida o seu neg\u00f3cio e quando escalar, voc\u00ea migra. \n\nSei que o limite \u00e9 baixo, mas por enquanto, \u00e9 o melhor que posso recomendar pra voc\u00ea n\u00e3o tomar um susto do Le\u00e3o de cara no seu CPF.",
+              "metadata": {
+                "top_comments": [
+                  {
+                    "score": 1,
+                    "date": "2026-01-02",
+                    "author": "falonadasonego",
+                    "excerpt": "Recomendo ir logo pro MEI se poss\u00edvel, pois essa movimenta\u00e7\u00e3o toda no seu CPF tem potencial incr\u00edvel de te dar problema l\u00e1 na frente.\n\nVai no MEI, paga seu DAS, valida o seu neg\u00f3cio e quando escalar, voc\u00ea migra. \n\nSei que o limite \u00e9 baixo, mas por enquanto, \u00e9 o melhor que posso recomendar pra voc\u00ea n\u00e3o tomar um susto do Le\u00e3o de cara no seu CPF.",
+                    "url": "https://reddit.com/r/deliverybrasil/comments/1px7cs7/d\u00favida_real_sobre_abertura_de_mei_para_come\u00e7ar_no/nx7xa93/",
+                    "depth": 0,
+                    "is_uploader": false
+                  }
+                ],
+                "comment_insights": [
+                  "Recomendo ir logo pro MEI se poss\u00edvel, pois essa movimenta\u00e7\u00e3o toda no seu CPF tem potencial incr\u00edvel de te dar problema l\u00e1 na frente."
+                ],
+                "post_author": "Different-Apple8900",
+                "engagement_source": "arctic"
+              },
+              "local_relevance": 0.34,
+              "freshness": 12,
+              "engagement_score": 15,
+              "source_quality": 0.6,
+              "local_rank_score": 0.266
+            },
+            {
+              "item_id": "R5",
+              "source": "reddit",
+              "title": "Saas para restaurante",
+              "body": "Saas para restaurante\nBom dia galera! Recentemente recebi a oportunidade de trabalhar com uma startup que est\u00e1 desenvolvendo um Saas para restaurantes inicialmente com WhatsApp automatizado por IA, card\u00e1pio digital, ferramentas de sal\u00e3o al\u00e9m de integra\u00e7\u00e3o com as principais log\u00edsticas dispon\u00edveis.\n\nJ\u00e1 trabalhei anteriormente com o produto, mas sinto que com o boom gigantesco de marketplaces adentrando o mercado no \u00faltimo ano, a din\u00e2mica para integra\u00e7\u00e3o deste tipo de canal est\u00e1 muito diferente.\n\nGostaria de ouvir de voc\u00eas que possuem seus estabelecimentos, se j\u00e1 trabalharam com este tipo de ferramenta e como foi sua experi\u00eancia, se acharam positivo e coisas que tamb\u00e9m sentiram falta, e principalmente se atendeu realmente a suas dores ou acabou sendo s\u00f3 mais uma ferramenta!\nQual a diferen\u00e7a do seu pros centenas de outros saas que existem iguais? Muito do que validei visitando os restaurantes em SP era muito por que os grandes players de Saas para restaurantes prometiam um aumento real de vendas para os comerciantes, por\u00e9m esse canal n\u00e3o opera desta forma, requer estrutura, conhecimento de marketing, campanhas pras pessoas te encontrarem e encontrarem o card\u00e1pio. Restaurante t\u00e1 fudido demais pra pagar por mas uma despesa",
+              "url": "https://www.reddit.com/r/deliverybrasil/comments/1sqqrg4/saas_para_restaurante/",
+              "container": "deliverybrasil",
+              "published_at": "2026-04-20",
+              "date_confidence": "high",
+              "engagement": {
+                "score": 5,
+                "num_comments": 2
+              },
+              "relevance_hint": 0.11,
+              "why_relevant": "Reddit listing (arctic-shift)",
+              "snippet": "Qual a diferen\u00e7a do seu pros centenas de outros saas que existem iguais? Muito do que validei visitando os restaurantes em SP era muito por que os grandes players de Saas para restaurantes prometiam um aumento real de vendas para os comerciantes, por\u00e9m esse canal n\u00e3o opera desta forma, requer estrutura, conhecimento de marketing, campanhas pras pessoas te encontrarem e encontrarem o card\u00e1pio. Restaurante t\u00e1 fudido demais pra pagar por mas uma despesa",
+              "metadata": {
+                "top_comments": [
+                  {
+                    "score": 1,
+                    "date": "2026-04-20",
+                    "author": "ZLumos",
+                    "excerpt": "Qual a diferen\u00e7a do seu pros centenas de outros saas que existem iguais?",
+                    "url": "https://reddit.com/r/deliverybrasil/comments/1sqqrg4/saas_para_restaurante/oh9l8tt/",
+                    "depth": 0,
+                    "is_uploader": false
+                  },
+                  {
+                    "score": 1,
+                    "date": "2026-04-20",
+                    "author": "servasirs",
+                    "excerpt": "Muito do que validei visitando os restaurantes em SP era muito por que os grandes players de Saas para restaurantes prometiam um aumento real de vendas para os comerciantes, por\u00e9m esse canal n\u00e3o opera desta forma, requer estrutura, conhecimento de marketing, campanhas pras pessoas te encontrarem e encontrarem o card\u00e1pio.",
+                    "url": "https://reddit.com/r/deliverybrasil/comments/1sqqrg4/saas_para_restaurante/oh9nuz6/",
+                    "depth": 1,
+                    "is_uploader": true
+                  },
+                  {
+                    "score": 1,
+                    "date": "2026-04-22",
+                    "author": "lakom_bfr",
+                    "excerpt": "Restaurante t\u00e1 fudido demais pra pagar por mas uma despesa",
+                    "url": "https://reddit.com/r/deliverybrasil/comments/1sqqrg4/saas_para_restaurante/ohp1un8/",
+                    "depth": 0,
+                    "is_uploader": false
+                  }
+                ],
+                "comment_insights": [
+                  "Qual a diferen\u00e7a do seu pros centenas de outros saas que existem iguais?",
+                  "Muito do que validei visitando os restaurantes em SP era muito por que os grandes players de Saas para restaurantes prometiam um aumento real de venda...",
+                  "Restaurante t\u00e1 fudido demais pra pagar por mas uma despesa"
+                ],
+                "post_author": "servasirs",
+                "engagement_source": "arctic"
+              },
+              "local_relevance": 0.18,
+              "freshness": 37,
+              "engagement_score": 18,
+              "source_quality": 0.6,
+              "local_rank_score": 0.22749999999999998
+            }
+          ]
+        },
+        "errors_by_source": {},
+        "source_status": {
+          "reddit": {
+            "source": "reddit",
+            "state": "ok",
+            "items_returned": 5,
+            "attempted": true,
+            "detail": "5 sub-requests blocked (HTTP 403); 7 sub-requests blocked (HTTP 403); listing+arctic served 5; listing+arctic served 7; search skipped-cached; startpage throttled; brave throttled; ddg throttled",
+            "at": "2026-12-14T02:00:54.567186Z",
+            "lane_failure_state": "auth-failed"
+          },
+          "github": {
+            "source": "github",
+            "state": "ok",
+            "items_returned": 1,
+            "attempted": true,
+            "at": "2026-12-14T02:01:01.958580Z"
+          },
+          "hackernews": {
+            "source": "hackernews",
+            "state": "no-results",
+            "items_returned": 0,
+            "attempted": true,
+            "at": "2026-12-14T01:59:18.689832Z"
+          },
+          "polymarket": {
+            "source": "polymarket",
+            "state": "no-results",
+            "items_returned": 0,
+            "attempted": true,
+            "at": "2026-12-14T01:59:19.142130Z"
+          },
+          "dripstack": {
+            "source": "dripstack",
+            "state": "ok",
+            "items_returned": 10,
+            "attempted": true,
+            "at": "2026-12-14T01:59:22.867067Z"
+          },
+          "devto": {
+            "source": "devto",
+            "state": "no-results",
+            "items_returned": 0,
+            "attempted": true,
+            "at": "2026-12-14T01:59:18.886130Z"
+          },
+          "v2ex": {
+            "source": "v2ex",
+            "state": "no-results",
+            "items_returned": 0,
+            "attempted": true,
+            "at": "2026-12-14T01:59:20.940267Z"
+          },
+          "juejin": {
+            "source": "juejin",
+            "state": "no-results",
+            "items_returned": 0,
+            "attempted": true,
+            "at": "2026-12-14T01:59:21.212360Z"
+          }
+        },
+        "freshness_verdicts": [],
+        "warnings": [
+          "Evidence is thin for this topic."
+        ],
+        "artifacts": {
+          "grounding": [],
+          "plan_source": "external",
+          "corpus_in_export": false,
+          "hiring_signals_mode": false,
+          "relevance_rejected_items": [
+            [
+              "dripstack",
+              "https://blog.bytebytego.com/doordash-dispatch-building-a-lightning"
+            ],
+            [
+              "dripstack",
+              "https://x.com/based16z/status/2121399584727675247"
+            ],
+            [
+              "dripstack",
+              "https://x.com/fiskantes/status/2122470543144439922"
+            ],
+            [
+              "dripstack",
+              "https://x.com/jason/status/2123093218720153605"
+            ],
+            [
+              "dripstack",
+              "https://x.com/jason/status/2132197053023355298"
+            ],
+            [
+              "dripstack",
+              "https://x.com/jedimarkus77/status/2125679709614936544"
+            ],
+            [
+              "dripstack",
+              "https://x.com/levelsio/status/2123879731741548984"
+            ],
+            [
+              "dripstack",
+              "https://x.com/levelsio/status/2131628483495543071"
+            ],
+            [
+              "dripstack",
+              "https://x.com/notthreadguy/status/2125301577137176932"
+            ],
+            [
+              "dripstack",
+              "https://x.com/poezhao0605/status/2128051797218718057"
+            ],
+            [
+              "reddit",
+              "https://www.reddit.com/r/antitrampo/comments/1yh66wh/o_sonho_de_uma_parcela_dos_empres\u00e1rios_e_lambe/"
+            ],
+            [
+              "reddit",
+              "https://www.reddit.com/r/brasil/comments/1rurivu/por_que_no_brasil_fazer_o_consumidor_de_trouxa/"
+            ],
+            [
+              "reddit",
+              "https://www.reddit.com/r/brasil/comments/1u6xda7/quem_rouba_uma_figurinha_n\u00e3o_tem_moral_para_falar/"
+            ],
+            [
+              "reddit",
+              "https://www.reddit.com/r/deliverybrasil/comments/1px7cs7/d\u00favida_real_sobre_abertura_de_mei_para_come\u00e7ar_no/"
+            ],
+            [
+              "reddit",
+              "https://www.reddit.com/r/deliverybrasil/comments/1sqqrg4/saas_para_restaurante/"
+            ]
+          ],
+          "resolved": {
+            "entity": "Previs\u00e3o de atrasos cancelamentos e tentativas malsucedidas para entregadores de refei\u00e7\u00f5es e encomendas no Brasil",
+            "x_handle": "",
+            "subreddits": [
+              "ifood",
+              "deliverybrasil",
+              "antitrampo",
+              "saopaulo",
+              "brasil"
+            ],
+            "github_user": "",
+            "github_repos": [],
+            "trustpilot_domain": "",
+            "context": ""
+          }
+        },
+        "library_context": []
+      }
+    }
+  ]
+}

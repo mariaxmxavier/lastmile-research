@@ -1,0 +1,1106 @@
+{
+  "fingerprint": "13a7fce2a1797c56c3986ed2bf3e42b4fb9a1a766676141370a6c806de7c46b6",
+  "report": {
+    "brief_capture_hooks": {
+      "finished_briefs": 0,
+      "finished_dir": "docs\\last30days\\briefs\\finished",
+      "harnesses": {
+        "antigravity": {
+          "path": "C:\\Users\\dudax\\.agents\\hooks.json",
+          "status": "not-installed"
+        },
+        "claude": {
+          "path": "C:\\Users\\dudax\\.claude\\settings.json",
+          "status": "not-installed"
+        },
+        "codex": {
+          "path": "C:\\Users\\dudax\\.codex\\hooks.json",
+          "status": "not-installed"
+        },
+        "cursor": {
+          "path": "C:\\Users\\dudax\\.cursor\\hooks.json",
+          "status": "not-installed"
+        },
+        "gemini": {
+          "path": "C:\\Users\\dudax\\.gemini\\settings.json",
+          "status": "not-installed"
+        },
+        "grok": {
+          "path": "C:\\Users\\dudax\\.grok\\hooks\\last30days-brief-capture.json",
+          "status": "not-installed"
+        }
+      }
+    },
+    "config": {
+      "config_source": "global:F:\\repos\\ifood\\lastmile-research\\.config\\last30days\\.env",
+      "global_env": "F:\\repos\\ifood\\lastmile-research\\.config\\last30days\\.env",
+      "host": null,
+      "host_lane_file_ignored": false
+    },
+    "engine_version": "4.10.0",
+    "from_cache": false,
+    "generated_at": "2026-12-14T01:48:28.614813+00:00",
+    "mode": "config",
+    "permissions": {
+      "action_items": [],
+      "conditional_writes": [],
+      "credentials": {
+        "apify": {
+          "label": "Apify API token",
+          "present": false
+        },
+        "bluesky": {
+          "label": "Bluesky app password",
+          "present": false
+        },
+        "brave": {
+          "label": "Brave Search API key",
+          "present": false
+        },
+        "brightdata": {
+          "label": "Bright Data API key",
+          "present": false
+        },
+        "deepline": {
+          "label": "Deepline API key",
+          "present": false
+        },
+        "exa": {
+          "label": "Exa API key",
+          "present": false
+        },
+        "github": {
+          "label": "GitHub token or gh auth",
+          "present": true
+        },
+        "google": {
+          "label": "Google/Gemini API key",
+          "present": false
+        },
+        "groq": {
+          "label": "Groq API key",
+          "present": false
+        },
+        "hosted_api": {
+          "label": "last30days hosted/proxy API key",
+          "present": false
+        },
+        "openai": {
+          "label": "OpenAI API key",
+          "present": false
+        },
+        "openrouter": {
+          "label": "OpenRouter API key",
+          "present": false
+        },
+        "parallel": {
+          "label": "Parallel API key",
+          "present": false
+        },
+        "perplexity": {
+          "label": "Perplexity API key",
+          "present": false
+        },
+        "publish_password": {
+          "label": "HTML publish password",
+          "present": false
+        },
+        "scrapecreators": {
+          "label": "ScrapeCreators API key",
+          "present": false
+        },
+        "serper": {
+          "label": "Serper API key",
+          "present": false
+        },
+        "treg": {
+          "label": "treg API key",
+          "present": false
+        },
+        "truthsocial": {
+          "label": "Truth Social token",
+          "present": false
+        },
+        "x_bearer": {
+          "label": "X API bearer token",
+          "present": false
+        },
+        "x_cookies": {
+          "label": "X browser cookies (AUTH_TOKEN/CT0)",
+          "present": false
+        },
+        "xai": {
+          "label": "xAI API key",
+          "present": false
+        },
+        "xquik": {
+          "label": "Xquik API key",
+          "present": false
+        }
+      },
+      "external_commands": {
+        "arxiv-pp-cli": {
+          "status": "unavailable"
+        },
+        "brightdata": {
+          "status": "unavailable"
+        },
+        "digg-pp-cli": {
+          "status": "unavailable"
+        },
+        "gh": {
+          "status": "available"
+        },
+        "techmeme-pp-cli": {
+          "status": "unavailable"
+        },
+        "trustpilot-pp-cli": {
+          "status": "unavailable"
+        },
+        "yt-dlp": {
+          "status": "unavailable"
+        }
+      },
+      "local_reads": {
+        "browser_cookies": {
+          "browsers": [],
+          "mode": "plan_only",
+          "reads_values": false,
+          "status": "off"
+        },
+        "config_source": "global:F:\\repos\\ifood\\lastmile-research\\.config\\last30days\\.env",
+        "corpus_dirs": [],
+        "project_config": {
+          "ignored_keys": [],
+          "ignored_path": null,
+          "status": "not_active",
+          "trusted": false
+        },
+        "secret_stores": []
+      },
+      "local_writes": [
+        {
+          "kind": "report",
+          "path": "docs/last30days/briefs"
+        }
+      ],
+      "network": {
+        "available_sources": [
+          "reddit",
+          "hackernews",
+          "polymarket",
+          "github",
+          "dripstack",
+          "devto",
+          "v2ex",
+          "juejin"
+        ],
+        "endpoint_overrides": [],
+        "hosted_mode": false,
+        "ignored_endpoint_overrides": [],
+        "native_search": true
+      },
+      "safe": true,
+      "status": "ready"
+    },
+    "run_evidence": {
+      "at": "2026-12-14T01:34:06.713279+00:00",
+      "fresh": true,
+      "present": true,
+      "topic": "Tempo de espera de entregadores de aplicativo no Brasil"
+    },
+    "rust_core": {
+      "active": true,
+      "binary_path": "C:\\Users\\dudax\\.local\\share\\last30days\\bin\\last30days-core.exe",
+      "detail": null,
+      "expected_version": "4.10.0",
+      "fallback": null,
+      "installed_version": "4.10.0",
+      "mode": "auto",
+      "platform_asset": "last30days-core-windows-amd64.exe",
+      "state": "active",
+      "verified": true
+    },
+    "setup": {
+      "keys_present": {
+        "BRAVE_API_KEY": false,
+        "BRIGHTDATA_API_KEY": false,
+        "BSKY_APP_PASSWORD": false,
+        "DEEPLINE_API_KEY": false,
+        "EXA_API_KEY": false,
+        "GEMINI_API_KEY": false,
+        "GITHUB_TOKEN": false,
+        "GOOGLE_API_KEY": false,
+        "GOOGLE_GENAI_API_KEY": false,
+        "GROQ_API_KEY": false,
+        "OPENAI_API_KEY": false,
+        "OPENROUTER_API_KEY": false,
+        "PARALLEL_API_KEY": false,
+        "PERPLEXITY_API_KEY": false,
+        "SCRAPECREATORS_API_KEY": false,
+        "SERPER_API_KEY": false,
+        "TREG_API_KEY": false,
+        "TRUTHSOCIAL_TOKEN": false,
+        "XAI_API_KEY": false,
+        "XQUIK_API_KEY": false,
+        "X_BEARER_TOKEN": false,
+        "bluesky_app_password": false,
+        "x_browser_cookies": false
+      },
+      "setup_complete": false,
+      "unsubstituted_templates": [],
+      "via_api_key": []
+    },
+    "sources": {
+      "amazon": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "brightdata not found on PATH",
+          "name": "brightdata",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "brightdata not found on PATH",
+        "fix": "npm i -g @brightdata/cli && brightdata login",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "brightdata on the agent-subprocess PATH, logged in + INCLUDE_SOURCES=amazon",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "arxiv": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "arxiv-pp-cli not found on PATH",
+          "name": "arxiv-pp-cli",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "arxiv-pp-cli not found on PATH",
+        "fix": "repair the arxiv-pp-cli install; see CONFIGURATION.md for setup options for this source (cli: npx -y @mvanhorn/printing-press-library@0.1.27 install arxiv --cli-only)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "arxiv-pp-cli on the agent-subprocess PATH",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "bluesky": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "generate an app password at bsky.app/settings/app-passwords and add BSKY_HANDLE plus BSKY_APP_PASSWORD to ~/.config/last30days/.env (cli: BSKY_HANDLE=<your-handle> BSKY_APP_PASSWORD=<xxxx-xxxx-xxxx-xxxx>)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "BSKY_HANDLE + BSKY_APP_PASSWORD",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "deepline": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "set DEEPLINE_API_KEY or TREG_API_KEY to read LinkedIn profiles and posts in person runs",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "DEEPLINE_API_KEY or TREG_API_KEY; used by person runs only",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "devto": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (public Forem API)",
+        "run_outcome": {
+          "at": "2026-12-14T01:34:03.451904Z",
+          "detail": null,
+          "fix_hint": null,
+          "items_returned": 1,
+          "state": "ok"
+        },
+        "status": "ok",
+        "tier": "ok"
+      },
+      "digg": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "digg-pp-cli not found on PATH",
+          "name": "digg-pp-cli",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "digg-pp-cli not found on PATH",
+        "fix": "install the Digg CLI through the Printing Press library, then re-run setup so the source activates (cli: npx -y @mvanhorn/printing-press-library@0.1.27 install digg --cli-only)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "digg-pp-cli on the agent-subprocess PATH",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "github": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": null,
+        "cli": {
+          "detail": "gh version 2.103.3 (2026-10-26)",
+          "name": "gh",
+          "off_path": false,
+          "optional": true,
+          "status": "ok"
+        },
+        "detail": "authenticated tier (GITHUB_TOKEN or gh CLI)",
+        "fix": "",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (GITHUB_TOKEN or gh CLI optional)",
+        "run_outcome": {
+          "at": "2026-12-14T01:34:03.451962Z",
+          "detail": null,
+          "fix_hint": null,
+          "items_returned": 12,
+          "state": "ok"
+        },
+        "status": "ok",
+        "tier": "ok"
+      },
+      "hackernews": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (free Algolia API)",
+        "run_outcome": {
+          "at": "2026-12-14T01:34:03.451979Z",
+          "detail": null,
+          "fix_hint": null,
+          "items_returned": 3,
+          "state": "ok"
+        },
+        "status": "ok",
+        "tier": "ok"
+      },
+      "instagram": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "backups": [
+          {
+            "armed": false,
+            "name": "yt-dlp + web discovery",
+            "note": "used when ScrapeCreators is missing or 402s; best effort, low recall; via host search"
+          }
+        ],
+        "comments": {
+          "enabled": false
+        },
+        "detail": "",
+        "fix": "ask the agent to run setup with the GitHub device flow (free 10,000-call signup; the key is persisted automatically) (cli: python3 skills/last30days/scripts/last30days.py setup --github)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "SCRAPECREATORS_API_KEY",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "jobs": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "on-demand source: no configuration needed",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none; activates for company topics or --hiring-signals",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "juejin": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (public Juejin web API)",
+        "run_outcome": {
+          "at": "2026-12-14T01:33:21.936140Z",
+          "detail": null,
+          "fix_hint": null,
+          "items_returned": 0,
+          "state": "no-results"
+        },
+        "status": "ok",
+        "tier": "ok"
+      },
+      "library": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "no saved briefs yet - runs you save build this over time",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (local SQLite)",
+        "run_outcome": null,
+        "status": "ok",
+        "tier": "ok"
+      },
+      "linkedin": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "ask the agent to run setup with the GitHub device flow (free 10,000-call signup; the key is persisted automatically) (cli: python3 skills/last30days/scripts/last30days.py setup --github)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "SCRAPECREATORS_API_KEY + INCLUDE_SOURCES=linkedin",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "meta_ads": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "ask the agent to run setup with the GitHub device flow (free 10,000-call signup; the key is persisted automatically) (cli: python3 skills/last30days/scripts/last30days.py setup --github)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "SCRAPECREATORS_API_KEY + INCLUDE_SOURCES=meta_ads",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "news_rss": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "news-rss-pp-cli not found on PATH",
+          "name": "news-rss-pp-cli",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "news-rss-pp-cli not found on PATH",
+        "fix": "repair the news-rss-pp-cli install; see CONFIGURATION.md for setup options for this source (cli: npx -y @mvanhorn/printing-press-library@0.1.27 install news-rss --cli-only)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "news-rss-pp-cli on the agent-subprocess PATH",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "patents": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "on-demand source: no configuration needed; no patents line is expected for topics that are not companies, for companies with no filings in the window, or if USPTO starts requiring sign-in",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (public USPTO search); activates for company topics",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "perplexity": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "set PERPLEXITY_API_KEY or OPENROUTER_API_KEY in ~/.config/last30days/.env, then add perplexity to INCLUDE_SOURCES",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "PERPLEXITY_API_KEY or OPENROUTER_API_KEY + INCLUDE_SOURCES=perplexity",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "pinterest": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "ask the agent to run setup with the GitHub device flow (free 10,000-call signup; the key is persisted automatically) (cli: python3 skills/last30days/scripts/last30days.py setup --github)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "SCRAPECREATORS_API_KEY + INCLUDE_SOURCES=pinterest",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "podcasts": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "yt-dlp not found on PATH",
+          "name": "yt-dlp",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "yt-dlp not found on PATH",
+        "fix": "install yt-dlp to enable long-form YouTube podcast search (cli: brew install yt-dlp)",
+        "mode": "single",
+        "note": "requires yt-dlp (no ScrapeCreators fallback)",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "yt-dlp on the agent-subprocess PATH (or LAST30DAYS_YOUTUBE_SSH_HOST)",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "polymarket": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (public API)",
+        "run_outcome": {
+          "at": "2026-12-14T01:33:16.808153Z",
+          "detail": null,
+          "fix_hint": null,
+          "items_returned": 0,
+          "state": "no-results"
+        },
+        "status": "ok",
+        "tier": "ok"
+      },
+      "reddit": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": [
+          {
+            "detail": "keyless floor (paths: brave, ddg, startpage web search; arctic /posts/ids)",
+            "fix": "",
+            "name": "public",
+            "requires": "none (keyless web search + Arctic Shift)",
+            "status": "ok"
+          },
+          {
+            "detail": "SCRAPECREATORS_API_KEY not set",
+            "fix": "set SCRAPECREATORS_API_KEY (free 10,000-call signup: python3 skills/last30days/scripts/last30days.py setup --github)",
+            "name": "scrapecreators",
+            "requires": "SCRAPECREATORS_API_KEY",
+            "status": "missing"
+          }
+        ],
+        "backups": [
+          {
+            "armed": false,
+            "name": "ScrapeCreators backfill",
+            "note": "fills in when results fall below the 5-item floor; last run: not needed"
+          }
+        ],
+        "detail": "",
+        "fix": "",
+        "mode": "conditional",
+        "note": "public keyless composite (default); no ScrapeCreators key for backfill",
+        "paths": [
+          {
+            "action": "off: opt in with setup --reddit-session (reads your reddit.com login)",
+            "browser": null,
+            "consent": "unset",
+            "last_run": null,
+            "name": "Logged-in Reddit session",
+            "path": "session",
+            "skip_until": null,
+            "would_run": false
+          },
+          {
+            "action": "none needed while another path serves; the skip lifts at the time shown",
+            "last_run": "skipped-cached",
+            "name": "Reddit site search",
+            "path": "search",
+            "skip_until": "2026-12-14 06:57 UTC"
+          },
+          {
+            "action": "none: a rate limit skips this path for one run only",
+            "last_run": "throttled",
+            "name": "Brave web search",
+            "path": "brave",
+            "skip_until": null
+          },
+          {
+            "action": "none: a rate limit skips this path for one run only",
+            "last_run": "throttled",
+            "name": "DuckDuckGo web search",
+            "path": "ddg",
+            "skip_until": null
+          },
+          {
+            "action": "none: a rate limit skips this path for one run only",
+            "last_run": "throttled",
+            "name": "Startpage web search",
+            "path": "startpage",
+            "skip_until": null
+          },
+          {
+            "action": "none",
+            "last_run": "served",
+            "name": "Arctic Shift archive",
+            "path": "arctic",
+            "skip_until": null
+          }
+        ],
+        "pin_flag": null,
+        "pin_var": "LAST30DAYS_REDDIT_BACKEND",
+        "pinned": false,
+        "requires": "none (keyless web search + Arctic Shift)",
+        "run_outcome": {
+          "at": "2026-12-14T01:33:59.677597Z",
+          "detail": "8 sub-requests blocked (HTTP 403); 7 sub-requests blocked (HTTP 403); host+listing+arctic served 11; listing+arctic served 10; search skipped-cached; startpage throttled; host kept 1 of 2; brave throttled; ddg throttled",
+          "fix_hint": null,
+          "items_returned": 4,
+          "state": "ok"
+        },
+        "status": "ok",
+        "tier": "ok"
+      },
+      "techmeme": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "techmeme-pp-cli not found on PATH",
+          "name": "techmeme-pp-cli",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "techmeme-pp-cli not found on PATH",
+        "fix": "repair the techmeme-pp-cli install; see CONFIGURATION.md for setup options for this source (cli: npx -y @mvanhorn/printing-press-library@0.1.27 install techmeme --cli-only)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "techmeme-pp-cli on the agent-subprocess PATH",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "telegram": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "ask the agent to run setup with the GitHub device flow (free 10,000-call signup; the key is persisted automatically) (cli: python3 skills/last30days/scripts/last30days.py setup --github)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "SCRAPECREATORS_API_KEY + INCLUDE_SOURCES=telegram + TELEGRAM_SOURCES",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "threads": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "ask the agent to run setup with the GitHub device flow (free 10,000-call signup; the key is persisted automatically) (cli: python3 skills/last30days/scripts/last30days.py setup --github)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "SCRAPECREATORS_API_KEY + INCLUDE_SOURCES=threads",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "tiktok": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "backups": [
+          {
+            "armed": false,
+            "name": "yt-dlp + web discovery",
+            "note": "used when ScrapeCreators is missing or 402s; via host search"
+          }
+        ],
+        "comments": {
+          "enabled": false
+        },
+        "detail": "",
+        "fix": "ask the agent to run setup with the GitHub device flow (free 10,000-call signup; the key is persisted automatically) (cli: python3 skills/last30days/scripts/last30days.py setup --github)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "SCRAPECREATORS_API_KEY",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "trustpilot": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "trustpilot-pp-cli not found on PATH",
+          "name": "trustpilot-pp-cli",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "trustpilot-pp-cli not found on PATH",
+        "fix": "repair the trustpilot-pp-cli install; see CONFIGURATION.md for setup options for this source (cli: npx -y @mvanhorn/printing-press-library@0.1.27 install trustpilot --cli-only)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "trustpilot-pp-cli on the agent-subprocess PATH + INCLUDE_SOURCES=trustpilot",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "truthsocial": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "log into truthsocial.com in your browser and let setup read the session cookie, or copy the bearer token from your browser's dev tools into ~/.config/last30days/.env (cli: python3 skills/last30days/scripts/last30days.py setup --allow-browser-cookies)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "TRUTHSOCIAL_TOKEN",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "v2ex": {
+        "active_backend": null,
+        "audit_state": "working",
+        "backends": null,
+        "detail": "",
+        "fix": "",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "none (public SOV2EX search and V2EX API)",
+        "run_outcome": {
+          "at": "2026-12-14T01:34:03.451938Z",
+          "detail": null,
+          "fix_hint": null,
+          "items_returned": 1,
+          "state": "ok"
+        },
+        "status": "ok",
+        "tier": "ok"
+      },
+      "web": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": [
+          {
+            "detail": "BRAVE_API_KEY not set",
+            "fix": "set BRAVE_API_KEY in ~/.config/last30days/.env",
+            "name": "brave",
+            "requires": "BRAVE_API_KEY",
+            "status": "missing"
+          },
+          {
+            "detail": "EXA_API_KEY not set",
+            "fix": "set EXA_API_KEY in ~/.config/last30days/.env",
+            "name": "exa",
+            "requires": "EXA_API_KEY",
+            "status": "missing"
+          },
+          {
+            "detail": "SERPER_API_KEY not set",
+            "fix": "set SERPER_API_KEY in ~/.config/last30days/.env",
+            "name": "serper",
+            "requires": "SERPER_API_KEY",
+            "status": "missing"
+          },
+          {
+            "detail": "PARALLEL_API_KEY not set",
+            "fix": "set PARALLEL_API_KEY in ~/.config/last30days/.env",
+            "name": "parallel",
+            "requires": "PARALLEL_API_KEY",
+            "status": "missing"
+          },
+          {
+            "detail": "keyless floor suppressed: host has native web search",
+            "fix": "",
+            "name": "keyless",
+            "requires": "no key; suppressed on native-search hosts",
+            "status": "missing"
+          },
+          {
+            "detail": "hosted Parallel Search MCP (opt-in; anonymous, no key required)",
+            "fix": "",
+            "name": "parallel-mcp",
+            "requires": "opt-in only (--web-backend parallel-mcp; PARALLEL_API_KEY optional)",
+            "status": "ok"
+          }
+        ],
+        "detail": "",
+        "fix": "",
+        "mode": "alternative",
+        "note": "host-native search active (LAST30DAYS_NATIVE_SEARCH): the host's own web search serves this run; set a web key only if you want engine-side web search",
+        "pin_flag": "--web-backend",
+        "pin_var": "LAST30DAYS_WEB_BACKEND",
+        "pinned": false,
+        "requires": "BRAVE_API_KEY",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "x": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": [
+          {
+            "detail": "X browser cookies (AUTH_TOKEN/CT0) not configured",
+            "fix": "run setup with browser-cookie consent: python3 skills/last30days/scripts/last30days.py setup --allow-browser-cookies",
+            "name": "bird",
+            "requires": "X browser cookies (AUTH_TOKEN/CT0) + node",
+            "status": "missing"
+          },
+          {
+            "detail": "XAI_API_KEY not set",
+            "fix": "set XAI_API_KEY in ~/.config/last30days/.env",
+            "name": "xai",
+            "requires": "XAI_API_KEY (xAI/Grok live search)",
+            "status": "missing"
+          },
+          {
+            "detail": "xurl CLI not found on PATH",
+            "fix": "npm install -g @xdevplatform/xurl && xurl auth app-only <bearer-token>",
+            "name": "xurl",
+            "requires": "xurl CLI installed + app-only bearer auth",
+            "status": "missing"
+          },
+          {
+            "detail": "XQUIK_API_KEY not set",
+            "fix": "set XQUIK_API_KEY in ~/.config/last30days/.env",
+            "name": "xquik",
+            "requires": "XQUIK_API_KEY (xquik.com)",
+            "status": "missing"
+          },
+          {
+            "detail": "grok CLI not found on PATH",
+            "fix": "install the Grok CLI: npm install -g @xai-official/grok (see https://docs.grok.com/ for other install options), then run `grok login`",
+            "name": "grok",
+            "requires": "grok CLI installed + signed in (no X credential)",
+            "status": "missing"
+          },
+          {
+            "detail": "X_BEARER_TOKEN not set",
+            "fix": "set X_BEARER_TOKEN in ~/.config/last30days/.env",
+            "name": "xapi",
+            "requires": "X_BEARER_TOKEN (X API v2)",
+            "status": "missing"
+          }
+        ],
+        "backups": [
+          {
+            "armed": false,
+            "name": "X auth path",
+            "note": "no auth path armed"
+          }
+        ],
+        "detail": "",
+        "fix": "run setup with browser-cookie consent: python3 skills/last30days/scripts/last30days.py setup --allow-browser-cookies",
+        "mode": "alternative",
+        "note": "no backend configured (chain: bird -> xai -> xurl -> xquik -> grok -> xapi)",
+        "pin_flag": null,
+        "pin_var": "LAST30DAYS_X_BACKEND",
+        "pinned": false,
+        "requires": "X browser cookies (AUTH_TOKEN/CT0) + node",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      },
+      "xiaohongshu": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "detail": "",
+        "fix": "start a local x-mcp browser plugin or xpzouying/xiaohongshu-mcp service that can see your logged-in Xiaohongshu browser session; set XIAOHONGSHU_API_BASE only when it runs on a custom host/port (cli: XIAOHONGSHU_API_BASE=http://your-host:18060  # only for a custom host; leave unset to auto-probe localhost and host.docker.internal)",
+        "mode": "single",
+        "note": "auto-probes http://localhost:18060 first, then http://host.docker.internal:18060",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "logged-in Xiaohongshu browser-session service + INCLUDE_SOURCES=xiaohongshu (or --search xhs)",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "yahoo_finance": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": null,
+        "cli": {
+          "detail": "yahoo-finance-pp-cli not found on PATH",
+          "name": "yahoo-finance-pp-cli",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "detail": "yahoo-finance-pp-cli not found on PATH",
+        "fix": "repair the yahoo-finance-pp-cli install; see CONFIGURATION.md for setup options for this source (cli: npx -y @mvanhorn/printing-press-library@0.1.27 install yahoo-finance --cli-only)",
+        "mode": "single",
+        "note": "",
+        "pin_flag": null,
+        "pin_var": null,
+        "pinned": false,
+        "requires": "yahoo-finance-pp-cli on the agent-subprocess PATH",
+        "run_outcome": null,
+        "status": "opt-in",
+        "tier": "off"
+      },
+      "youtube": {
+        "active_backend": null,
+        "audit_state": "could-be-on",
+        "backends": [
+          {
+            "detail": "yt-dlp not found on PATH",
+            "fix": "install yt-dlp (https://github.com/yt-dlp/yt-dlp#installation) and ensure it is on PATH",
+            "name": "yt-dlp",
+            "requires": "yt-dlp on the agent-subprocess PATH",
+            "status": "missing"
+          },
+          {
+            "detail": "SCRAPECREATORS_API_KEY not set",
+            "fix": "set SCRAPECREATORS_API_KEY (free 10,000-call signup: python3 skills/last30days/scripts/last30days.py setup --github)",
+            "name": "scrapecreators",
+            "requires": "SCRAPECREATORS_API_KEY",
+            "status": "missing"
+          }
+        ],
+        "backups": [
+          {
+            "armed": false,
+            "name": "ScrapeCreators transcript/search backstop",
+            "note": "used when yt-dlp is rate-limited or bot-gated"
+          }
+        ],
+        "cli": {
+          "detail": "yt-dlp not found on PATH",
+          "name": "yt-dlp",
+          "off_path": false,
+          "optional": false,
+          "status": "missing"
+        },
+        "comments": {
+          "enabled": false
+        },
+        "detail": "",
+        "fix": "install yt-dlp (https://github.com/yt-dlp/yt-dlp#installation) and ensure it is on PATH",
+        "mode": "alternative",
+        "note": "no backend configured (chain: yt-dlp -> scrapecreators)",
+        "pin_flag": null,
+        "pin_var": "LAST30DAYS_YOUTUBE_BACKEND",
+        "pinned": false,
+        "requires": "yt-dlp on the agent-subprocess PATH",
+        "run_outcome": null,
+        "status": "unconfigured",
+        "tier": "off"
+      }
+    }
+  },
+  "schema": "last30days-doctor-cache/v1",
+  "timestamp": "2026-12-14T01:48:28.614813+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "paths": {
+    "arctic": {
+      "at": "2026-12-14T00:57:15.375528+00:00",
+      "cookie_fp": null,
+      "reason": "posts/ids ok",
+      "state": "ok"
+    },
+    "search": {
+      "at": "2026-12-14T00:57:17.553150+00:00",
+      "cookie_fp": null,
+      "reason": "HTTP 403: Blocked",
+      "state": "blocked"
+    }
+  },
+  "schema": 1
+}

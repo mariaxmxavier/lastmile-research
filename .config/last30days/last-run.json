@@ -1,0 +1,17 @@
+{
+  "topic": "Previs\u00e3o de atrasos cancelamentos e tentativas malsucedidas para entregadores de refei\u00e7\u00f5es e encomendas no Brasil",
+  "timestamp": "2026-12-14T02:01:02.543027+00:00",
+  "sources": {
+    "hackernews": 0,
+    "devto": 0,
+    "polymarket": 0,
+    "github": 1,
+    "v2ex": 0,
+    "juejin": 0,
+    "dripstack": 10,
+    "reddit": 5
+  },
+  "total": 16,
+  "report_cache": "F:\\repos\\ifood\\lastmile-research\\.config\\last30days\\last-report.json",
+  "comparison": false
+}
