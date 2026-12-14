@@ -5,6 +5,8 @@
   "available_but_unused_judge_model": "glm-4.7-flash:latest",
   "available_but_unused_judge_model_id": "d1a8a26252f1",
   "semantic_evaluation": "blocked; deterministic DeepEval metric used",
+  "held_out_contaminated": true,
+  "held_out_contamination_reason": "Every fixture was exposed in the earlier smoke/tuning run before prompt/schema changes; held-out results are exploratory, not an untouched benchmark.",
   "deepeval_version": "4.3.7",
   "completed_cases": 20,
   "results": [

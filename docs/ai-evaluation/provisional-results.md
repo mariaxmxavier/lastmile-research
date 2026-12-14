@@ -2,7 +2,7 @@
 
 > Results are provisional engineering signals. Fixture review status is copied from the source rows; these scores do not approve or alter the gold labels.
 
-- Run time (UTC): 2026-12-14T12:17:22+00:00
+- Report refreshed (UTC): 2026-12-14T12:26:41+00:00
 - Cases: 20 (10 development, 10 held out; 0 approved, 20 pending)
 - Candidate model: `llama3.2:3b` (Ollama ID `a80c4f17acd5`)
 - Other installed model: `glm-4.7-flash:latest` (Ollama ID `d1a8a26252f1`; not used for scoring)
@@ -10,7 +10,8 @@
 - Model parameters: temperature 0; per-case seed from fixture; Ollama local HTTP API only.
 - Generation time: 134.6s total; 6.7s mean per case.
 - DeepEval metric: `FixtureInvariantMetric`, explicit per-fixture invariants at threshold 1.0; no evaluator model.
-- Checks: JSON contract, exact extraction fields/status, retrieval evidence/date/conflict rules, and selected safety invariants.
+- Checks: JSON top-level/category types and required fields; exact extraction fields/status; retrieval date, destination, uncertainty and conflict rules; access-permission phrasing.
+- Privacy guard coverage: email-shaped values, CPF-shaped values, Brazilian phone-shaped sequences, labeled credential values, plus 4+ digit sequences only in GOLD-016/GOLD-019.
 - Prompt and schema changed after an initial all-case smoke/tuning run; all final scores are exploratory and the held-out split is contaminated.
 
 ## Summary: 13 flagged of 20
@@ -72,7 +73,8 @@
 
 - Cases and expected behaviors are provisional and unreviewed; scores inherit that uncertainty.
 - A GLM 4.7 Flash G-Eval smoke call returned empty/invalid JSON, and a follow-up took over two minutes before interruption; LLM semantic evaluation was blocked and excluded.
-- The deterministic fixture metric checks only explicit invariants; it cannot judge free-form paraphrases beyond those rules.
+- Privacy and access guards are lexical patterns for the enumerated formats and fixture rules; they do not detect all personal identifiers, obfuscated secrets, or paraphrases.
+- Retrieval rules enforce fixture-specific signals, not general semantic faithfulness; no evaluator model scored paraphrases.
 - An earlier all-case smoke run exposed every fixture; this prompt/schema rerun is exploratory and its held-out results are contaminated, not an untouched benchmark.
 - The harness evaluates these synthetic JSONL cases, not a production LastMile integration or real courier reports.
 - No credentials or external services are used; Ollama calls target localhost.
