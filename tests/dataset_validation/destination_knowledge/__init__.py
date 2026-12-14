@@ -1,0 +1,1 @@
+"""Destination knowledge validator tests."""
