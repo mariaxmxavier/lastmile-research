@@ -42,7 +42,9 @@ class CourierReportsValidationTests(unittest.TestCase):
     def write_jsonl(self, relative, records):
         path = self.root / relative
         path.write_text(
-            "".join(json.dumps(record, ensure_ascii=False) + "\n" for record in records),
+            "".join(
+                json.dumps(record, ensure_ascii=False) + "\n" for record in records
+            ),
             encoding="utf-8",
         )
 
@@ -77,6 +79,28 @@ class CourierReportsValidationTests(unittest.TestCase):
         self.write_jsonl("courier-reports/reports.jsonl", [])
         errors = validate_group(self.root)
         self.assertTrue(any("unreferenced fact" in error for error in errors), errors)
+
+    def test_ordinary_numeric_report_wording_is_allowed(self):
+        self.report["text"] = "Após 15 minutos, ainda não identifiquei a entrada."
+        self.write_jsonl("courier-reports/reports.jsonl", [self.report])
+        self.assertEqual([], validate_group(self.root))
+
+    def test_report_must_preserve_required_category_information(self):
+        # The first report omits the second alternative required by ambiguity.
+        self.fact["case_type"] = "ambiguous"
+        self.write_jsonl("courier-reports/facts.jsonl", [self.fact])
+        self.report["text"] = "A entrada pode ser pela lateral."
+        self.write_jsonl("courier-reports/reports.jsonl", [self.report])
+        errors = validate_group(self.root)
+        self.assertTrue(any("semantic" in error for error in errors), errors)
+
+        # A positive identification contradicts the linked incomplete fact.
+        self.fact["case_type"] = "incomplete"
+        self.write_jsonl("courier-reports/facts.jsonl", [self.fact])
+        self.report["text"] = "A entrada foi identificada."
+        self.write_jsonl("courier-reports/reports.jsonl", [self.report])
+        errors = validate_group(self.root)
+        self.assertTrue(any("semantic" in error for error in errors), errors)
 
 
 if __name__ == "__main__":

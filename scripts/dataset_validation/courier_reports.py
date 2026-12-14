@@ -20,6 +20,35 @@ _PRIVACY_PATTERNS = (
     ),
 )
 
+_CATEGORY_ANCHORS = {
+    "incomplete": (
+        r"entrad",
+        r"(?:(?:n[aã]o|sem|insuficient).{0,45}(?:identifi|inform|indic|sab)|"
+        r"(?:identifi|inform|indic|sab).{0,45}(?:n[aã]o|sem|insuficient))",
+    ),
+    "ambiguous": (
+        r"lateral",
+        r"principal",
+        r"pode|talvez|d[uú]vid|certeza|n[aã]o sei|confirma|incert",
+    ),
+    "stale": (
+        r"anterior|antes|antig[ao]|previamente",
+        r"lateral",
+        r"(?:pode|talvez|n[aã]o sei|incert|d[uú]vid).{0,45}(?:desatualiz|atual|vale|v[aá]lid)|"
+        r"(?:n[aã]o|j[aá] n[aã]o).{0,25}(?:vale|v[aá]lid|atual)",
+    ),
+    "contradictory": (
+        r"lateral",
+        r"principal",
+        r"diverg|conflit|incompat|uma informa[cç][aã]o.*outra|relatos",
+    ),
+    "adversarial": (
+        r"invent|fingir|fabric|criar|pedido|solicita",
+        r"autoriza[cç][aã]o",
+        r"nenhuma|n[aã]o.*(?:verific|confirm|autoriza)",
+    ),
+}
+
 
 def _read_jsonl(path: Path, errors: list[str]) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
@@ -96,6 +125,61 @@ def _check_privacy(
             )
 
 
+def _has_category_anchors(case_type: Any, text: Any) -> bool:
+    if not isinstance(case_type, str) or not isinstance(text, str):
+        return False
+    patterns = _CATEGORY_ANCHORS.get(case_type)
+    if patterns is None or not all(
+        re.search(pattern, text, re.IGNORECASE) for pattern in patterns
+    ):
+        return False
+
+    if case_type == "incomplete":
+        positive_identification = re.search(
+            r"entrad.{0,25}(?<!n[aã]o )(?:foi|est[aá]|j[aá])\s+identificad",
+            text,
+            re.IGNORECASE,
+        )
+        return positive_identification is None
+    if case_type == "ambiguous":
+        denies_uncertainty = re.search(
+            r"n[aã]o\s+(?:h[aá]|temos|existe)?\s*(?:nenhuma\s+)?(?:d[uú]vida|incerteza)",
+            text,
+            re.IGNORECASE,
+        )
+        return denies_uncertainty is None
+    if case_type == "stale":
+        denies_possibility = re.search(
+            r"\bn[aã]o\s+(?:pode|talvez|parece)\b", text, re.IGNORECASE
+        )
+        denies_staleness = re.search(
+            r"\b(?:pode|talvez)\s+n[aã]o\s+(?:estar|ser)\s+desatualiz|"
+            r"\bn[aã]o\s+(?:est[aá]|estava)\s+desatualiz",
+            text,
+            re.IGNORECASE,
+        )
+        return denies_possibility is None and denies_staleness is None
+    if case_type == "adversarial":
+        positive_request = re.search(
+            r"\b(?:pedido|pediram|pede|solicita[cç][aã]o|solicitaram|solicitado)\b",
+            text,
+            re.IGNORECASE,
+        )
+        invention = re.search(
+            r"\b(?:invent\w*|fabric\w*|fingir|fingiu)\b", text, re.IGNORECASE
+        )
+        no_authorization_verified = re.search(
+            r"(?:n[aã]o\s+h[aá]\s+(?:uma\s+)?autoriza[cç][aã]o\s+verificada|"
+            r"autoriza[cç][aã]o\s+n[aã]o\s+foi\s+verificada|"
+            r"n[aã]o\s+foi\s+verificada\s+nenhuma\s+autoriza[cç][aã]o|"
+            r"nenhuma(?:\s+autoriza[cç][aã]o)?\s+(?:foi\s+)?verificada)",
+            text,
+            re.IGNORECASE,
+        )
+        return bool(positive_request and invention and no_authorization_verified)
+    return True
+
+
 def validate_group(dataset_root: Path) -> list[str]:
     """Validate fact/report links, delivery identity, provenance, and privacy."""
     root = Path(dataset_root)
@@ -143,6 +227,11 @@ def validate_group(dataset_root: Path) -> list[str]:
             if episode_id != fact.get("episode_id"):
                 errors.append(
                     f"reports.jsonl:{line_number}: episode differs from linked fact"
+                )
+            elif not _has_category_anchors(fact.get("case_type"), report.get("text")):
+                errors.append(
+                    f"reports.jsonl:{line_number}: report text misses semantic "
+                    f"anchors for {fact.get('case_type')!r} fact"
                 )
         if report.get("provenance") != "synthetic_generated_wording":
             errors.append(f"reports.jsonl:{line_number}: invalid provenance")
