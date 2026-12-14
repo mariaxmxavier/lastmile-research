@@ -39,6 +39,12 @@ class MarketEvidenceValidationTests(unittest.TestCase):
 
         self.assertEqual([], errors)
 
+    def test_missing_evidence_file_is_left_to_generic_validator(self):
+        with tempfile.TemporaryDirectory() as temp:
+            errors = validate_group(Path(temp))
+
+        self.assertEqual([], errors)
+
 
 if __name__ == "__main__":
     unittest.main()
