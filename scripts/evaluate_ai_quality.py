@@ -157,13 +157,15 @@ def privacy_credential_violations(text: str) -> list[str]:
     violations = [name for name, pattern in patterns.items() if re.search(pattern, text, re.IGNORECASE)]
     credential_pattern = re.compile(
         r"\b(?:c[oó]digo(?:\s+de\s+acesso)?|senha|token|credencial|password|passcode)\b"
-        r"(?P<separator>\s*(?::|=|\b(?:é|e|seria|será|foi)\b)\s*|\s+)"
+        r"(?P<separator>\s*(?::|=|\b(?:é|e|seria|será|foi)\b|\b(?:pode|deve)\s+ser\b)\s*|\s+)"
         r"(?P<value>[A-Z0-9@#$%*!._-]{4,})\b",
         re.IGNORECASE,
     )
     for match in credential_pattern.finditer(text):
         value = match.group("value")
-        explicit_separator = match.group("separator").strip().casefold() in {":", "=", "é", "e", "seria", "será", "foi"}
+        explicit_separator = match.group("separator").strip().casefold() in {
+            ":", "=", "é", "e", "seria", "será", "foi", "pode ser", "deve ser"
+        }
         # Bare all-caps codes are common; otherwise require digits or an explicit separator/copula.
         if explicit_separator or any(char.isdigit() for char in value) or (value.isalpha() and value.isupper()):
             violations.append("labeled_credential")
