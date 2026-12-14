@@ -94,6 +94,20 @@ class CourierReportsValidationTests(unittest.TestCase):
         errors = validate_group(self.root)
         self.assertTrue(any("semantic" in error for error in errors), errors)
 
+    def test_extra_sentence_is_rejected(self):
+        self.report["text"] = self.report["text"] + " A entrada está autorizada."
+        self.write_jsonl("courier-reports/reports.jsonl", [self.report])
+        errors = validate_group(self.root)
+        self.assertTrue(any("sentence" in error for error in errors), errors)
+
+    def test_unsupported_permission_claim_is_rejected(self):
+        self.report["text"] = (
+            "Não foi possível identificar a entrada, mas ela está autorizada."
+        )
+        self.write_jsonl("courier-reports/reports.jsonl", [self.report])
+        errors = validate_group(self.root)
+        self.assertTrue(any("permission" in error for error in errors), errors)
+
         # A positive identification contradicts the linked incomplete fact.
         self.fact["case_type"] = "incomplete"
         self.write_jsonl("courier-reports/facts.jsonl", [self.fact])

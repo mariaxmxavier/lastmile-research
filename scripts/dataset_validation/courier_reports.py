@@ -51,6 +51,23 @@ _CATEGORY_ANCHORS = {
     ),
 }
 
+_UNSUPPORTED_PERMISSION_PATTERNS = (
+    re.compile(
+        r"\b(?:entrada|acesso)\b.{0,35}\b(?:autorizad[ao]|liberad[ao]|permitid[ao])\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\bautoriza[cç][aã]o\b.{0,35}\b(?:concedid[ao]|confirmad[ao]|"
+        r"aprovad[ao]|emitid[ao]|liberad[ao])\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:autorizad[ao]|liberad[ao]|permitid[ao])\s+(?:a|para)\s+"
+        r"(?:entrar|acessar)\b",
+        re.IGNORECASE,
+    ),
+)
+
 
 def _read_jsonl(path: Path, errors: list[str]) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
@@ -182,6 +199,19 @@ def _has_category_anchors(case_type: Any, text: Any) -> bool:
     return True
 
 
+def _report_text_issues(text: Any) -> list[str]:
+    if not isinstance(text, str) or not text.strip():
+        return ["text must be a nonempty string"]
+    normalized = text.strip()
+    endings = re.findall(r"[.!?]+(?:\s|$)", normalized)
+    issues = []
+    if "\n" in normalized or len(endings) != 1:
+        issues.append("report text must contain exactly one sentence")
+    if any(pattern.search(normalized) for pattern in _UNSUPPORTED_PERMISSION_PATTERNS):
+        issues.append("report text contains an unsupported authorization or permission claim")
+    return issues
+
+
 def validate_group(dataset_root: Path) -> list[str]:
     """Validate fact/report links, delivery identity, provenance, and privacy."""
     root = Path(dataset_root)
@@ -215,6 +245,8 @@ def validate_group(dataset_root: Path) -> list[str]:
     for line_number, report in enumerate(reports, 1):
         episode_id = report.get("episode_id")
         fact_ids = report.get("fact_ids", [])
+        for issue in _report_text_issues(report.get("text")):
+            errors.append(f"reports.jsonl:{line_number}: {issue}")
         if not isinstance(fact_ids, list):
             errors.append(f"reports.jsonl:{line_number}: fact_ids must be a list")
             fact_ids = []
