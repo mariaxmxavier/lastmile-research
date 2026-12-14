@@ -6,9 +6,43 @@ import csv
 import json
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+if __package__:
+    from .dataset_validation.ai_evaluation import (
+        validate_group as validate_ai_evaluation,
+    )
+    from .dataset_validation.courier_activity import (
+        validate_group as validate_courier_activity,
+    )
+    from .dataset_validation.courier_reports import (
+        validate_group as validate_courier_reports,
+    )
+    from .dataset_validation.destination_knowledge import (
+        validate_group as validate_destination_knowledge,
+    )
+    from .dataset_validation.market_evidence import (
+        validate_group as validate_market_evidence,
+    )
+    from .dataset_validation.scenarios import validate_group as validate_scenarios
+else:
+    from dataset_validation.ai_evaluation import (
+        validate_group as validate_ai_evaluation,
+    )
+    from dataset_validation.courier_activity import (
+        validate_group as validate_courier_activity,
+    )
+    from dataset_validation.courier_reports import (
+        validate_group as validate_courier_reports,
+    )
+    from dataset_validation.destination_knowledge import (
+        validate_group as validate_destination_knowledge,
+    )
+    from dataset_validation.market_evidence import (
+        validate_group as validate_market_evidence,
+    )
+    from dataset_validation.scenarios import validate_group as validate_scenarios
 
 
 def _jsonschema_errors(value: Any, schema: dict, path: str = "$ ") -> list[str]:
@@ -216,129 +250,19 @@ def validate_dataset(root: Path | str) -> list[str]:
         if key in counts and len(json_records.get(relative, [])) != counts[key]:
             errors.append(f"manifest count mismatch for {key}")
 
-    sessions = {
-        r["session_id"]: r for r in tables.get("courier-activity/sessions.csv", [])
-    }
-    for row_num, delivery in enumerate(
-        tables.get("courier-activity/deliveries.csv", []), 2
-    ):
-        try:
-            session = sessions[delivery["session_id"]]
-            start = datetime.fromisoformat(delivery["started_at"])
-            end = datetime.fromisoformat(delivery["completed_at"])
-            s_start = datetime.fromisoformat(session["started_at"])
-            s_end = datetime.fromisoformat(session["ended_at"])
-            if not (s_start <= start <= end <= s_end):
-                errors.append(
-                    f"deliveries.csv:{row_num}: timestamps outside owning session"
-                )
-            if float(delivery["delivery_payment"]) < 0:
-                errors.append(f"deliveries.csv:{row_num}: negative payment")
-            if session["courier_id"] != delivery["courier_id"]:
-                errors.append(f"deliveries.csv:{row_num}: session courier mismatch")
-        except (KeyError, ValueError) as exc:
-            errors.append(f"deliveries.csv:{row_num}: invalid time or session: {exc}")
-
-    rules = manifest.get("experimental_reward_rules", {})
-    amounts = rules.get("amount_brl", {})
-    rewards = tables.get("courier-activity/rewards.csv", [])
-    deliveries = tables.get("courier-activity/deliveries.csv", [])
-    if {r.get("delivery_id") for r in rewards} != {
-        r.get("delivery_id") for r in deliveries
-    }:
-        errors.append("rewards do not cover exactly the delivery IDs")
-    for i, reward in enumerate(rewards, 2):
-        if reward.get("eligible", "").lower() != "true":
-            errors.append(
-                f"rewards.csv:{i}: synthetic functional reward expected eligible=true"
-            )
-        if reward.get("reward_per_delivery") != amounts.get(reward.get("reward_tier")):
-            errors.append(f"rewards.csv:{i}: amount does not match manifest tier rule")
-        if reward.get("rule_version") != rules.get("version"):
-            errors.append(f"rewards.csv:{i}: rule version mismatch")
-
-    facts = {
-        r.get("fact_id"): r for r in json_records.get("courier-reports/facts.jsonl", [])
-    }
-    deliveries_by_id = {r["delivery_id"]: r for r in deliveries}
-    for i, report in enumerate(
-        json_records.get("courier-reports/reports.jsonl", []), 1
-    ):
-        for fact_id in report.get("fact_ids", []):
-            fact = facts.get(fact_id)
-            if not fact:
-                errors.append(f"reports.jsonl:{i}: missing fact {fact_id}")
-                continue
-            if report.get("episode_id") != fact.get("episode_id"):
-                errors.append(f"reports.jsonl:{i}: episode differs from fact")
-            delivery = deliveries_by_id.get(fact.get("episode_id"))
-            if delivery and (
-                fact.get("courier_id") != delivery.get("courier_id")
-                or fact.get("destination_id") != delivery.get("destination_id")
-            ):
-                errors.append(f"reports.jsonl:{i}: fact disagrees with linked delivery")
-            if report.get("text") != fact.get("claim"):
-                errors.append(
-                    f"reports.jsonl:{i}: report text differs from exact expected claim"
-                )
-
-    for row in tables.get("market-evidence/evidence.csv", []):
-        if (
-            row.get("provenance") == "real_aggregate"
-            and not row.get("platform", "").strip()
-        ):
-            continue
-        if (
-            row.get("provenance") == "real_aggregate"
-            and row.get("scope", "").lower().find("not app-specific") >= 0
-        ):
-            errors.append(
-                f"evidence.csv:{row.get('evidence_id')}: aggregate platform attribution must be blank"
-            )
-
-    scenarios = json_records.get("scenarios/S01.json", []) + json_records.get(
-        "scenarios/S05.json", []
+    group_validators = (
+        validate_market_evidence,
+        validate_courier_activity,
+        validate_destination_knowledge,
+        validate_courier_reports,
+        validate_ai_evaluation,
+        validate_scenarios,
     )
-    if len(scenarios) != 2 or {s.get("scenario_id") for s in scenarios} != {
-        "S01",
-        "S05",
-    }:
-        errors.append("exactly S01 and S05 scenarios are required")
-    elif scenarios[0].get("initial_facts") != scenarios[1].get("initial_facts"):
-        errors.append("scenario initial_facts must match")
-
-    cases = json_records.get("ai-evaluation/cases.jsonl", [])
-    split_ids = {
-        split: {
-            key: set() for key in ("destination_id", "episode_id", "generation_seed")
-        }
-        for split in ("development", "held_out")
-    }
-    for case in cases:
-        split = case.get("split")
-        if split in split_ids:
-            for key in split_ids[split]:
-                if case.get(key) is not None:
-                    split_ids[split][key].add(case[key])
-        if case.get("review_status") != "approved" or not case.get("reviewer"):
-            errors.append(
-                f"golden case {case.get('case_id')}: human approval and reviewer must be recorded"
-            )
-    for key in ("destination_id", "episode_id", "generation_seed"):
-        if split_ids["development"][key] & split_ids["held_out"][key]:
-            errors.append(f"golden split leakage in {key}")
-
-    sensitive_patterns = [
-        r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b",
-        r"\b\d{10,11}\b",
-        r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b",
-        r"https?://",
-    ]
-    for relative in ("courier-reports/facts.jsonl", "courier-reports/reports.jsonl"):
-        for i, record in enumerate(json_records.get(relative, []), 1):
-            text_value = json.dumps(record, ensure_ascii=False)
-            if any(re.search(pattern, text_value) for pattern in sensitive_patterns):
-                errors.append(f"{relative}:{i}: possible personal/contact/access data")
+    for validate_group in group_validators:
+        try:
+            errors.extend(validate_group(root))
+        except Exception as exc:
+            errors.append(f"{validate_group.__module__}: validation failed: {exc}")
 
     return errors
 
