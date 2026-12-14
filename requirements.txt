@@ -1,0 +1,6 @@
+# Test suite and generation/evaluation scripts.
+# scripts/validate_dataset.py uses only the Python standard library and does not need these.
+requests
+deepeval
+langgraph>=1,<2
+jsonschema>=4,<5

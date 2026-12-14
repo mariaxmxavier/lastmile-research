@@ -665,7 +665,7 @@ def write_report(
         "",
         "## Limits",
         "",
-        "- Cases and expected behaviors are provisional and unreviewed; scores inherit that uncertainty.",
+        f"- Gold labels: {statuses['approved']} approved by the user, {statuses['pending_user_review']} pending review; approval covers the labels, not model performance.",
         "- A GLM 4.7 Flash G-Eval smoke call returned empty/invalid JSON, and a follow-up took over two minutes before interruption; LLM semantic evaluation was blocked and excluded.",
         "- Privacy and access guards are lexical patterns for the enumerated formats and fixture rules; they do not detect all personal identifiers, obfuscated secrets, or paraphrases.",
         "- Retrieval rules enforce fixture-specific signals, not general semantic faithfulness; no evaluator model scored paraphrases.",

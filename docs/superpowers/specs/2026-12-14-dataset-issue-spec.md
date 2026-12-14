@@ -1,5 +1,7 @@
 # LastMile dataset files
 
+> **AMENDMENT (recorded 2026-12-14; the original text below is unchanged).** The statements in this issue spec that the Portuguese reports are locally Llama-generated do not describe the delivered dataset. The 100 delivered reports in `dataset/courier-reports/reports.jsonl` were generated and independently reviewed by parallel category agents using model `gpt-6-luna` (generation and review), prompt `courier-pt-v4`, with 100 distinct wordings and 10 negative controls rejected. Sources: `dataset/courier-reports/README.md` and `dataset/manifest.json` (`report_generation`). The Llama 3.2 3B figures in the Further Notes (20/20 valid JSON, 3/10 exact matches, F1 0.550, 13/20 flags) describe the earlier local-model run and are not changed here.
+
 ## Problem Statement
 
 LastMile needs traceable data to test its courier loyalty and collaborative destination knowledge MVP. Existing research describes useful sources and operational cases, but the available evidence does not join individual payments, working time, destination access and incident outcomes. Some source permissions and real-world distributions remain unresolved.
