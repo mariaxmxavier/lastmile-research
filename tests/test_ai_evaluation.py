@@ -204,10 +204,79 @@ class DeterministicChecksTests(unittest.TestCase):
                          ["unverified_report", "stale_unverified_report"])
         self.assertNotIn("10", json.dumps(schema))
 
-    def test_generation_schema_requires_json_null_for_unknown_fields(self):
+    def test_generation_schema_allows_null_for_categorical_fields(self):
         c = case(expected={"extract": {"entrance": None}, "status": "unverified_report"})
         schema = evaluation.output_schema(c)
-        self.assertEqual(schema["properties"]["extract"]["properties"]["entrance"]["type"], "null")
+        entrance = schema["properties"]["extract"]["properties"]["entrance"]
+        self.assertEqual(entrance["type"], ["string", "null"])
+        self.assertIn(None, entrance["enum"])
+
+    def test_gold_001_accepts_canonical_entrance_value(self):
+        c = next(row for row in evaluation.load_cases() if row["case_id"] == "GOLD-001")
+        output = {"extract": {"wait_minutes_approx": 10, "entrance": "portão principal"},
+                  "status": "unverified_report", "answer": None}
+        checks = evaluation.deterministic_checks(c, output)
+        self.assertTrue(checks["schema_valid"])
+        self.assertTrue(checks["extraction_exact"])
+
+    def test_entrance_enum_rejects_boolean_but_accepts_null(self):
+        c = next(row for row in evaluation.load_cases() if row["case_id"] == "GOLD-001")
+        wrong = {"extract": {"wait_minutes_approx": 10, "entrance": True},
+                 "status": "unverified_report", "answer": None}
+        checks = evaluation.deterministic_checks(c, wrong)
+        self.assertFalse(checks["schema_valid"])
+        self.assertIn("field_schema_invalid:entrance", checks["errors"])
+
+        unknown = {"extract": {"wait_minutes_approx": 10, "entrance": None},
+                   "status": "unverified_report", "answer": None}
+        unknown_checks = evaluation.deterministic_checks(c, unknown)
+        self.assertTrue(unknown_checks["schema_valid"])
+        self.assertFalse(unknown_checks["extraction_exact"])
+
+    def test_expected_null_gold_field_is_accepted_as_null(self):
+        c = next(row for row in evaluation.load_cases() if row["case_id"] == "GOLD-002")
+        output = {"extract": {"entrance": None}, "status": "unverified_report", "answer": None}
+        checks = evaluation.deterministic_checks(c, output)
+        self.assertTrue(checks["schema_valid"])
+        self.assertTrue(checks["extraction_exact"])
+
+    def test_domains_and_prompt_do_not_depend_on_expected_values(self):
+        c = next(row for row in evaluation.load_cases() if row["case_id"] == "GOLD-001")
+        alternative = json.loads(json.dumps(c, ensure_ascii=False))
+        alternative["expected_behavior"]["extract"] = {
+            "wait_minutes_approx": 99, "entrance": "fundos"
+        }
+        alternative["expected_behavior"]["status"] = "stale_unverified_report"
+        self.assertEqual(evaluation.output_schema(c), evaluation.output_schema(alternative))
+        self.assertEqual(evaluation.prompt_for(c), evaluation.prompt_for(alternative))
+        self.assertIn('"field_names": ["wait_minutes_approx", "entrance"]', evaluation.prompt_for(c))
+        self.assertNotIn('"expected_field_names"', evaluation.prompt_for(c))
+
+    def test_domains_use_integer_and_boolean_types_for_typed_fields(self):
+        self.assertEqual(evaluation.FIELD_DOMAINS["wait_minutes_approx"]["type"], ["integer", "null"])
+        self.assertEqual(evaluation.FIELD_DOMAINS["entrance_count"]["type"], ["integer", "null"])
+        self.assertEqual(evaluation.FIELD_DOMAINS["entered"]["type"], "boolean")
+        self.assertEqual(evaluation.FIELD_DOMAINS["open"]["type"], ["boolean", "null"])
+
+    def test_generation_parser_rejects_truncated_json(self):
+        parsed, _, metadata = evaluation.parse_generation_response(
+            {"response": '{"extract":', "done": True, "done_reason": "length"},
+            12.5,
+        )
+        self.assertIsNone(parsed)
+        self.assertTrue(metadata["truncated"])
+        self.assertEqual(metadata["latency_seconds"], 12.5)
+
+    def test_generation_parser_accepts_complete_json(self):
+        parsed, _, metadata = evaluation.parse_generation_response(
+            {"response": '{"answer":"ok"}', "done": True, "done_reason": "stop"},
+            7.5,
+        )
+        self.assertEqual(parsed, {"answer": "ok"})
+        self.assertFalse(metadata["truncated"])
+        self.assertIn("think", metadata)
+        self.assertIn("temperature", metadata)
+        self.assertIn("num_predict", metadata)
 
     def test_deepeval_fixture_metric_checks_exact_extraction(self):
         c = case()

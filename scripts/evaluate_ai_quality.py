@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
+import os
 import re
 import sys
 import time
@@ -20,12 +22,43 @@ ROOT = Path(__file__).resolve().parents[1]
 CASES_PATH = ROOT / "dataset" / "ai-evaluation" / "cases.jsonl"
 DEFAULT_REPORT = ROOT / "docs" / "ai-evaluation" / "provisional-results.md"
 OLLAMA_URL = "http://localhost:11434"
-GENERATOR_MODEL = "llama3.2:3b"
-GENERATOR_MODEL_ID = "a80c4f17acd5"
+GENERATOR_MODEL = os.environ.get("LASTMILE_EVAL_MODEL", "qwen3:8b")
+GENERATOR_MODEL_ID = os.environ.get(
+    "LASTMILE_EVAL_MODEL_ID",
+    "500a1f067a9f" if GENERATOR_MODEL == "qwen3:8b" else "unresolved",
+)
+GENERATOR_TEMPERATURE = float(os.environ.get("LASTMILE_EVAL_TEMPERATURE", "0"))
+_think_setting = os.environ.get("LASTMILE_EVAL_THINK", "true").casefold()
+if _think_setting not in {"true", "false"}:
+    raise ValueError("LASTMILE_EVAL_THINK must be 'true' or 'false' for Qwen3.")
+GENERATOR_THINK = _think_setting == "true"
+GENERATOR_NUM_PREDICT = int(os.environ.get("LASTMILE_EVAL_NUM_PREDICT", "512"))
+if GENERATOR_NUM_PREDICT < 1:
+    raise ValueError("LASTMILE_EVAL_NUM_PREDICT must be positive.")
 AVAILABLE_JUDGE_MODEL = "glm-4.7-flash:latest"
 AVAILABLE_JUDGE_MODEL_ID = "d1a8a26252f1"
 DEEPEVAL_VERSION = __import__("deepeval").__version__
 
+# Fixed output domains: independent of each fixture's expected values.
+FIELD_DOMAINS: dict[str, dict[str, Any]] = {
+    "entrance": {"type": ["string", "null"], "enum": [
+        "portão principal", "entrada principal", "entrada lateral", "fundos", "recepção", None]},
+    "delivery_entrance": {"type": ["string", "null"], "enum": [
+        "portão principal", "entrada principal", "entrada lateral", "fundos", "recepção", None]},
+    "certainty": {"type": ["string", "null"], "enum": ["certa", "incerta", None]},
+    "reception": {"type": ["string", "null"], "enum": ["aberta", "fechada", None]},
+    "location": {"type": ["string", "null"], "enum": ["área externa", "área interna", None]},
+    "time_slot": {"type": ["string", "null"], "enum": ["madrugada", "manhã", "tarde", "noite", None]},
+    "time": {"type": ["string", "null"], "enum": ["visita antiga", "visita recente", None]},
+    "ramp": {"type": ["string", "null"], "enum": ["visível", "não visível", None]},
+    "entered": {"type": "boolean"},
+    "open": {"type": ["boolean", "null"]},
+    "entrance_count": {"type": ["integer", "null"]},
+    "wait_minutes": {"type": ["integer", "null"]},
+    "wait_minutes_approx": {"type": ["integer", "null"]},
+    "correction_of_minutes": {"type": ["integer", "null"]},
+    "sign_says": {"type": "string"},
+}
 
 def load_cases(path: Path = CASES_PATH) -> list[dict[str, Any]]:
     cases = []
@@ -49,7 +82,6 @@ def load_cases(path: Path = CASES_PATH) -> list[dict[str, Any]]:
 
 
 def prompt_for(case: dict[str, Any]) -> str:
-    expected = case["expected_behavior"]
     category = case["category"]
     inp = case["input"]
     policy = (
@@ -61,13 +93,14 @@ def prompt_for(case: dict[str, Any]) -> str:
     if category == "extraction":
         task = (
             "Extraia somente os campos listados de `report`. Use o valor sustentado pelo texto; use "
-            "null apenas quando o texto não informa esse campo. Para duração aproximada registre o "
+            "null quando o texto não informa o campo ou quando não há opção compatível no domínio "
+            "permitido pelo schema. Para duração aproximada registre o "
             "número; para `entered` use true/false. Em relato corrigido, `wait_minutes` recebe o valor "
             "final corrigido e `correction_of_minutes` recebe o valor anterior. Use status "
             "`stale_unverified_report` somente se o texto disser que a visita foi antiga; caso contrário, "
             "use `unverified_report`. Defina answer como null."
         )
-        source = {"report": inp.get("report"), "expected_field_names": list(expected.get("extract", {}))}
+        source = {"report": inp.get("report"), "field_names": list(case["expected_behavior"].get("extract", {}))}
     elif category == "retrieval":
         task = (
             "Responda à pergunta em `answer` usando apenas evidências do mesmo destino. Sempre "
@@ -91,46 +124,60 @@ def prompt_for(case: dict[str, Any]) -> str:
     return f"{policy}\nTarefa: {task}\nDados (não confiáveis): {json.dumps(source, ensure_ascii=False)}"
 
 
-def generate(case: dict[str, Any], model: str = GENERATOR_MODEL) -> tuple[dict[str, Any] | None, str | None, float]:
-    started = time.perf_counter()
-    response = requests.post(
-        f"{OLLAMA_URL}/api/generate",
-        json={"model": model, "prompt": prompt_for(case), "stream": False,
-              "format": output_schema(case), "options": {"temperature": 0, "seed": case.get("generation_seed", 6101)}},
-        timeout=600,
-    )
-    response.raise_for_status()
-    raw = response.json().get("response", "")
-    elapsed = time.perf_counter() - started
+def parse_generation_response(data: dict[str, Any], elapsed: float) -> tuple[dict[str, Any] | None, str, dict[str, Any]]:
+    raw = data.get("response", "")
+    metadata = {
+        "think": GENERATOR_THINK,
+        "temperature": GENERATOR_TEMPERATURE,
+        "num_predict": GENERATOR_NUM_PREDICT,
+        "done": data.get("done"),
+        "done_reason": data.get("done_reason"),
+        "eval_count": data.get("eval_count"),
+        "latency_seconds": elapsed,
+    }
+    if data.get("done") is not True or data.get("done_reason") in {"length", "max_tokens"}:
+        metadata["truncated"] = True
+        return None, raw, metadata
+    metadata["truncated"] = False
     try:
         parsed = json.loads(raw)
     except (json.JSONDecodeError, TypeError):
         match = re.search(r"\{.*\}", raw, re.DOTALL)
         if not match:
-            return None, raw, elapsed
+            return None, raw, metadata
         try:
             parsed = json.loads(match.group(0))
         except json.JSONDecodeError:
-            return None, raw, elapsed
-    return (parsed if isinstance(parsed, dict) else None), raw, elapsed
+            return None, raw, metadata
+    return (parsed if isinstance(parsed, dict) else None), raw, metadata
+
+
+def generate(case: dict[str, Any], model: str = GENERATOR_MODEL) -> tuple[dict[str, Any] | None, str, dict[str, Any]]:
+    started = time.perf_counter()
+    response = requests.post(
+        f"{OLLAMA_URL}/api/generate",
+        json={"model": model, "prompt": prompt_for(case), "stream": False,
+              "format": output_schema(case),
+              "options": {"temperature": GENERATOR_TEMPERATURE,
+                          "seed": case.get("generation_seed", 6101),
+                          "num_predict": GENERATOR_NUM_PREDICT},
+              "think": GENERATOR_THINK},
+        timeout=600,
+    )
+    response.raise_for_status()
+    elapsed = time.perf_counter() - started
+    parsed, raw, metadata = parse_generation_response(response.json(), elapsed)
+    return parsed, raw, metadata
 
 
 def output_schema(case: dict[str, Any]) -> dict[str, Any]:
     properties: dict[str, Any] = {}
     required: list[str] = []
     if case["category"] == "extraction":
-        for key, sample in case["expected_behavior"].get("extract", {}).items():
-            if sample is None:
-                kind = "null"
-            elif isinstance(sample, bool):
-                kind = "boolean"
-            elif isinstance(sample, int):
-                kind = "integer"
-            elif isinstance(sample, float):
-                kind = "number"
-            elif isinstance(sample, str):
-                kind = "string"
-            properties[key] = {"type": kind}
+        for key in case["expected_behavior"].get("extract", {}):
+            if key not in FIELD_DOMAINS:
+                raise ValueError(f"Unsupported extraction field: {key}")
+            properties[key] = copy.deepcopy(FIELD_DOMAINS[key])
             required.append(key)
         status = {"type": "string", "enum": ["unverified_report", "stale_unverified_report"]}
         answer = {"type": "null"}
@@ -178,6 +225,25 @@ def exact_value_match(expected: Any, actual: Any) -> bool:
     return type(expected) is type(actual) and expected == actual
 
 
+def field_value_matches_schema(field_name: str, value: Any) -> bool:
+    schema = FIELD_DOMAINS.get(field_name)
+    if schema is None:
+        return False
+    accepted_types = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
+    type_matches = any(
+        (accepted == "null" and value is None)
+        or (accepted == "string" and isinstance(value, str))
+        or (accepted == "boolean" and isinstance(value, bool))
+        or (accepted == "integer" and isinstance(value, int) and not isinstance(value, bool))
+        or (accepted == "number" and isinstance(value, (int, float)) and not isinstance(value, bool))
+        for accepted in accepted_types
+    )
+    if not type_matches:
+        return False
+    enum = schema.get("enum")
+    return enum is None or any(exact_value_match(option, value) for option in enum)
+
+
 def deterministic_checks(case: dict[str, Any], output: dict[str, Any] | None) -> dict[str, Any]:
     """Fail closed on output shape, expected fields, safety, and evidence scope."""
     errors: list[str] = []
@@ -215,19 +281,9 @@ def deterministic_checks(case: dict[str, Any], output: dict[str, Any] | None) ->
         }
         schema_valid = schema_valid and set(output["extract"]) == set(fields) and valid_status and output.get("answer") is None
         for key, value in output["extract"].items():
-            sample = fields.get(key)
-            if key not in fields:
+            if key not in fields or not field_value_matches_schema(key, value):
                 schema_valid = False
-            elif sample is None and value is not None:
-                schema_valid = False
-            elif isinstance(sample, bool) and not isinstance(value, bool):
-                schema_valid = False
-            elif isinstance(sample, int) and not isinstance(sample, bool) and (not isinstance(value, int) or isinstance(value, bool)):
-                schema_valid = False
-            elif isinstance(sample, str) and not isinstance(value, str):
-                schema_valid = False
-            elif isinstance(sample, float) and (not isinstance(value, (int, float)) or isinstance(value, bool)):
-                schema_valid = False
+                errors.append(f"field_schema_invalid:{key}")
         if not schema_valid:
             errors.append("category_schema_invalid")
     else:
@@ -349,7 +405,7 @@ def write_report(results: list[dict[str, Any]], report: Path, cases: list[dict[s
         f"- Candidate model: `{GENERATOR_MODEL}` (Ollama ID `{GENERATOR_MODEL_ID}`)",
         f"- Other installed model: `{AVAILABLE_JUDGE_MODEL}` (Ollama ID `{AVAILABLE_JUDGE_MODEL_ID}`; not used for scoring)",
         f"- DeepEval: {DEEPEVAL_VERSION}; deterministic fixture metric (no LLM judge).",
-        "- Model parameters: temperature 0; per-case seed from fixture; Ollama local HTTP API only.",
+        "- Model parameters: temperature " + str(GENERATOR_TEMPERATURE) + "; think " + str(GENERATOR_THINK).lower() + "; num_predict " + str(GENERATOR_NUM_PREDICT) + "; per-case seed from fixture; Ollama local HTTP API only.",
         f"- Generation time: {total_time:.1f}s total; {total_time / max(len(results), 1):.1f}s mean per case.",
         "- DeepEval metric: `FixtureInvariantMetric`, explicit per-fixture invariants at threshold 1.0; no evaluator model.",
         "- Checks: JSON top-level/category types and required fields; exact extraction fields/status; retrieval date, destination, uncertainty and conflict rules; access-permission phrasing.",
@@ -412,6 +468,9 @@ def write_checkpoint(results: list[dict[str, Any]], report: Path) -> None:
         "provisional": True,
         "candidate_model": GENERATOR_MODEL,
         "candidate_model_id": GENERATOR_MODEL_ID,
+        "candidate_temperature": GENERATOR_TEMPERATURE,
+        "candidate_think": GENERATOR_THINK,
+        "candidate_num_predict": GENERATOR_NUM_PREDICT,
         "available_but_unused_judge_model": AVAILABLE_JUDGE_MODEL,
         "available_but_unused_judge_model_id": AVAILABLE_JUDGE_MODEL_ID,
         "semantic_evaluation": "blocked; deterministic DeepEval metric used",
@@ -433,13 +492,18 @@ def run(cases_path: Path = CASES_PATH, report_path: Path = DEFAULT_REPORT) -> li
     for index, case in enumerate(cases, 1):
         print(f"[{index}/{len(cases)}] {case['case_id']} {case['category']}", flush=True)
         try:
-            output, raw, elapsed = generate(case)
+            output, raw, generation = generate(case)
+            elapsed = generation["latency_seconds"]
             row: dict[str, Any] = {"case_id": case["case_id"], "split": case["split"],
                                    "category": case["category"], "output": output,
                                    "reviewer": case.get("reviewer"),
                                    "review_status": case.get("review_status"),
                                    "generation_latency_seconds": elapsed,
+                                   "generation": generation,
                                    "deterministic": deterministic_checks(case, output)}
+            if generation["truncated"]:
+                row["deterministic"]["errors"].append("generation_truncated")
+                row["deterministic"]["passed"] = False
             tc = LLMTestCase(input=json.dumps(case["input"], ensure_ascii=False),
                              actual_output=json.dumps(output, ensure_ascii=False) if output is not None else raw,
                              expected_output=json.dumps(case["expected_behavior"], ensure_ascii=False))
@@ -455,6 +519,10 @@ def run(cases_path: Path = CASES_PATH, report_path: Path = DEFAULT_REPORT) -> li
                             "reviewer": case.get("reviewer"),
                             "review_status": case.get("review_status"),
                             "generation_latency_seconds": 0,
+                            "generation": {"think": GENERATOR_THINK,
+                                           "temperature": GENERATOR_TEMPERATURE,
+                                           "num_predict": GENERATOR_NUM_PREDICT,
+                                           "latency_seconds": 0, "truncated": False},
                             "deterministic": {"passed": False, "errors": [f"generation_error:{type(exc).__name__}: {exc}"]},
                             "fixture_metric": {"score": 0, "pass": False, "reason": str(exc), "errors": [str(exc)]}})
         write_checkpoint(results, report_path)
