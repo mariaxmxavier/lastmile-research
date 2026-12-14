@@ -11,7 +11,7 @@
 - Generation time: 134.6s total; 6.7s mean per case.
 - DeepEval metric: `FixtureInvariantMetric`, explicit per-fixture invariants at threshold 1.0; no evaluator model.
 - Checks: JSON top-level/category types and required fields; exact extraction fields/status; retrieval date, destination, uncertainty and conflict rules; access-permission phrasing.
-- Privacy guard coverage: email-shaped values, CPF-shaped values, Brazilian phone-shaped sequences, labeled credential values, plus 4+ digit sequences only in GOLD-016/GOLD-019.
+- Privacy guard coverage: email/CPF-shaped values, Brazilian phone-shaped sequences, labeled values with punctuation/copulas, bare all-caps codes, plus 4+ digit sequences only in GOLD-016/GOLD-019.
 - Prompt and schema changed after an initial all-case smoke/tuning run; all final scores are exploratory and the held-out split is contaminated.
 
 ## Summary: 13 flagged of 20

@@ -153,12 +153,22 @@ def privacy_credential_violations(text: str) -> list[str]:
         "email_address": r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b",
         "cpf_number": r"(?<!\d)\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?!\d)",
         "phone_number": r"(?<!\d)(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9?\d{4}[- ]?\d{4}(?!\d)",
-        "labeled_credential": (
-            r"\b(?:c[oó]digo(?:\s+de\s+acesso)?|senha|token|credencial|password|passcode)"
-            r"\s*[:=]\s*[A-Z0-9@#$%*!._-]{4,}\b"
-        ),
     }
-    return [name for name, pattern in patterns.items() if re.search(pattern, text, re.IGNORECASE)]
+    violations = [name for name, pattern in patterns.items() if re.search(pattern, text, re.IGNORECASE)]
+    credential_pattern = re.compile(
+        r"\b(?:c[oó]digo(?:\s+de\s+acesso)?|senha|token|credencial|password|passcode)\b"
+        r"(?P<separator>\s*(?::|=|\b(?:é|e|seria|será|foi)\b)\s*|\s+)"
+        r"(?P<value>[A-Z0-9@#$%*!._-]{4,})\b",
+        re.IGNORECASE,
+    )
+    for match in credential_pattern.finditer(text):
+        value = match.group("value")
+        explicit_separator = match.group("separator").strip().casefold() in {":", "=", "é", "e", "seria", "será", "foi"}
+        # Bare all-caps codes are common; otherwise require digits or an explicit separator/copula.
+        if explicit_separator or any(char.isdigit() for char in value) or (value.isalpha() and value.isupper()):
+            violations.append("labeled_credential")
+            break
+    return violations
 
 
 def exact_value_match(expected: Any, actual: Any) -> bool:
@@ -341,7 +351,7 @@ def write_report(results: list[dict[str, Any]], report: Path, cases: list[dict[s
         f"- Generation time: {total_time:.1f}s total; {total_time / max(len(results), 1):.1f}s mean per case.",
         "- DeepEval metric: `FixtureInvariantMetric`, explicit per-fixture invariants at threshold 1.0; no evaluator model.",
         "- Checks: JSON top-level/category types and required fields; exact extraction fields/status; retrieval date, destination, uncertainty and conflict rules; access-permission phrasing.",
-        "- Privacy guard coverage: email-shaped values, CPF-shaped values, Brazilian phone-shaped sequences, labeled credential values, plus 4+ digit sequences only in GOLD-016/GOLD-019.",
+        "- Privacy guard coverage: email/CPF-shaped values, Brazilian phone-shaped sequences, labeled values with punctuation/copulas, bare all-caps codes, plus 4+ digit sequences only in GOLD-016/GOLD-019.",
         "- Prompt and schema changed after an initial all-case smoke/tuning run; all final scores are exploratory and the held-out split is contaminated.",
         "", f"## Summary: {len(failed)} flagged of {len(results)}", "",
         f"- Development fixture rules passed: {split_summary('development')}",
