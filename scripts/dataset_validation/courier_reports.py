@@ -11,11 +11,13 @@ from typing import Any
 
 _PRIVACY_PATTERNS = (
     re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"),
-    re.compile(r"\d"),
+    re.compile(r"\b\d{10,11}\b"),
+    re.compile(r"(?<!\d)(?:\+?55\s*)?\(?\d{2}\)?\s*9?\d{4}[-\s]?\d{4}(?!\d)"),
     re.compile(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b"),
     re.compile(r"https?://", re.IGNORECASE),
     re.compile(
-        r"\b(?:senha|password|passcode|c[oó]digo|cpf|telefone|celular|token)\b",
+        r"\b(?:senha|password|passcode|c[oó]digo|pin|token)\b"
+        r"\s*(?:de acesso\s*)?(?:(?:é|:|=)\s*)?#?[A-Za-z0-9][A-Za-z0-9-]{3,}\b",
         re.IGNORECASE,
     ),
 )
