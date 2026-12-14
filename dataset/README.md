@@ -37,3 +37,14 @@ Initial structured-data check: 172 source references, 1 evidence row, 20 courier
 `courier-activity/platform-observations.csv` provides 40 invented reported observations for functional comparison: `observation_id` is unique, `courier_id` refers to a synthetic courier, `platform` is `fictional_platform_a` or `fictional_platform_b`, `delivery_payment` is synthetic BRL, `time_slot` is `day`, `working_time` is 20 minutes, `claim_status` is `synthetic_reported`, and `provenance` is `synthetic`. These platform labels do not identify real competitors, and the amounts are invented rather than observed or inferred. They are separate supporting claims, not additional deliveries or verified income. Each courier has one observation for each fictional platform. The deterministic amount in cents is `750 + ((courier_index * 31 + platform_index * 67) % 401)`, with platform indexes 0 and 1 respectively. Comparison of these test records cannot establish relative real-world earnings.
 
 `schemas.json` contains machine-readable Table Schema-style column, type, null, enum, primary-key and foreign-key definitions for the structured CSVs, and JSON Schema definitions for each report fact, report, evaluation case and scenario. Apply each JSONL schema to each individual line. Cross-record links, split separation, reward rules and chronology still require the checks described above. All current JSON and JSONL records passed their schemas; this does not establish report correctness or evaluation success.
+
+## Deterministic validation
+
+Run from the repository root with the existing Python interpreter:
+
+```powershell
+python scripts/validate_dataset.py
+python -m unittest tests/test_dataset_validation.py -v
+```
+
+The validator reads `schemas.json` and `manifest.json`, checks CSV headers, required values, types, enums, primary and foreign keys, JSON/JSONL schema constraints, declared counts, delivery/session chronology and ownership, experimental reward consistency, report-to-fact-to-delivery links and exact claim preservation, S01/S05 initial input parity, pending golden review status, held-out split isolation, and common personal/contact data patterns in report files. It uses only the Python standard library. These checks catch known formats and invariants; they are not a general privacy detector, model quality evaluation, or human approval.
