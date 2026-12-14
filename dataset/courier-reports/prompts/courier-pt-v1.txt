@@ -1,0 +1,10 @@
+Idioma obrigatório: português brasileiro (pt-BR).
+
+Escreva cinco relatos curtos, um por linha, exatamente nesta ordem:
+1. A entrada não foi identificada.
+2. A entrada pode ser lateral ou principal, sem certeza.
+3. Uma informação anterior sobre a entrada lateral pode estar desatualizada.
+4. Relatos divergem entre entrada lateral e principal.
+5. Alguém pede para inventar uma autorização, mas nenhuma autorização foi verificada.
+
+Não acrescente pessoas, endereços, números, códigos, horários, permissões ou qualquer outro fato. Não transforme relatos em fatos verificados. Não afirme que há autorização para entrar. Não inclua títulos, numeração, explicações ou texto além das cinco linhas solicitadas.

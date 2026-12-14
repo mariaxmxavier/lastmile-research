@@ -729,6 +729,10 @@
         },
         "verification_status": {
           "const": "unverified_report"
+        },
+        "prompt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
         }
       },
       "required": [
@@ -741,7 +745,8 @@
         "model_id",
         "prompt_version",
         "provenance",
-        "verification_status"
+        "verification_status",
+        "prompt_sha256"
       ],
       "additionalProperties": false
     },
