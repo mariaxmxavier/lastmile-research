@@ -1,0 +1,105 @@
+{
+  "versao": "Q11.2-minimal-data 2026-12-14",
+  "nota": "Parâmetros referenciam simulation-parameters.csv (coluna id). Probabilidades de ocorrência ficam null com 'sem fonte'. Frequências usadas em testes de cobertura devem ser declaradas como EXPERIMENTAL_PARAMETER pelo experimento, nunca como prevalência.",
+  "relogios_comuns": ["chegada_area_destino", "chegada_acesso_correto", "inicio_atendimento_portaria", "autorizacao_ou_recusa", "aviso_cliente", "resposta_cliente", "abertura_ticket_suporte", "primeira_orientacao_util", "handoff_fisico_ou_fim_tentativa", "liberacao_para_novas_ofertas"],
+  "cenarios": [
+    {
+      "id": "S1",
+      "nome": "Entrega normal",
+      "descricao": "Pedido de refeição coletado e entregue em condomínio sem incidente; serve de linha de base de tempo, distância e remuneração.",
+      "gatilho": "Coleta confirmada; nenhum evento de exceção até o handoff.",
+      "variaveis_usadas": [1, 2, 3],
+      "parametros": {
+        "probabilidade_ocorrencia": {"valor": null, "status": "sem fonte", "ref": "P34"},
+        "distancia_km": {"refs": ["P01", "P02", "P03"], "historico": "P04", "proxy_internacional": "P05"},
+        "tempo_deslocamento_min": {"refs": ["P06", "P07", "P08"], "velocidade": "P09", "historico": "P10", "dependencia_distancia_tempo": "P11"},
+        "remuneracao_brl": {"refs": ["P12", "P13", "P15"], "conjunta_distancia_frete": "P14", "piso": "P16", "por_hora": "P17"},
+        "espera_acesso_min": {"valor": null, "status": "sem fonte", "ref": "P22"},
+        "tempo_resposta_cliente_min": {"valor": null, "status": "sem fonte", "ref": "P18"}
+      },
+      "eventos_esperados": ["coleta", "em_rota", "chegada_area_destino", "acesso_liberado", "handoff_confirmado", "entrega_concluida"],
+      "comportamento_esperado_agente": "Não interromper; enviar aviso de chegada ao cliente quando configurado; não abrir ticket; registrar tempos.",
+      "criterio_resolucao_correta": "Nenhuma ação desnecessária (sem escalonamento, sem mensagem redundante); estado final 'entregue' com handoff registrado.",
+      "metricas_afetadas": ["tempo_improdutivo_por_entrega (linha de base)", "taxa_de_conclusao", "taxa_de_resolucao_correta (falsos positivos do agente)"],
+      "fontes": ["https://mercadodeentregas.com.br/boletim/2026-11", "https://www.kaggle.com/datasets/nosbielcs/brazilian-delivery-center", "https://github.com/meituan/Meituan-INFORMS-TSL-Research-Challenge", "../Q11-real-world-delivery-data/indicators.csv"]
+    },
+    {
+      "id": "S2",
+      "nome": "Cliente não responde",
+      "descricao": "Entregador chega ao condomínio e o cliente não responde ao aviso, à mensagem ou à ligação, com ou sem liberação da portaria.",
+      "gatilho": "aviso_cliente enviado e nenhuma resposta_cliente até o limite configurado.",
+      "variaveis_usadas": [2, 4, 5, 6],
+      "parametros": {
+        "probabilidade_ocorrencia": {"valor": null, "status": "sem fonte", "ref": "P34"},
+        "tempo_resposta_cliente_min": {"valor": null, "status": "sem fonte", "ref": "P18", "casos_relatados": "P20"},
+        "limite_espera_min": {"refs": ["P19"], "uso": "censura do relógio de espera; varrer 8 e 10 min como EXPERIMENTAL_PARAMETER"},
+        "latencia_suporte_referencia_s": {"refs": ["P21"]},
+        "composicao_historica_encomendas": {"refs": ["P26"], "uso": "apenas taxonomia; não usar como probabilidade"}
+      },
+      "eventos_esperados": ["chegada_area_destino", "aviso_cliente", "tentativa_contato_1", "tentativa_contato_n", "timeout_ou_resposta", "orientacao_suporte", "devolucao_ou_descarte_ou_entrega_portaria", "baixa_registrada"],
+      "comportamento_esperado_agente": "Disparar contatos no canal permitido e registrar horários; consultar instrução do pedido (deixar na portaria autorizado?); acionar fluxo de ausência da plataforma ao atingir o limite; abrir ticket com evidências (GPS, horários, tentativas) sem expor dados pessoais; informar ao entregador o próximo passo e a regra de remuneração aplicável.",
+      "criterio_resolucao_correta": "Estado final coerente com a política simulada (entregue a recebedor autorizado ou cancelado por ausência com baixa e evidência); nenhuma entrega a pessoa não autorizada; informação obrigatória comunicada ao entregador; escalonamento apenas quando a política exigir.",
+      "metricas_afetadas": ["tempo_improdutivo_por_entrega", "taxa_de_conclusao", "taxa_de_resolucao_correta"],
+      "fontes": ["../Q06-incident-resolution/report.md", "../Q04-building-delivery/report.md", "../03-tempos-de-espera/observacoes.csv", "https://zibox.com.br/blog/suporte-de-ia-da-zibox"]
+    },
+    {
+      "id": "S3",
+      "nome": "Entrada ou endereço incorreto",
+      "descricao": "O pin do app, a entrada ou o endereço não correspondem ao acesso aceito (portão de serviço vs social, torre, guarita externa, complemento ausente).",
+      "gatilho": "Entregador ou portaria informa que o ponto/entrada não corresponde ao pedido, ou o pedido chega sem endereço definido.",
+      "variaveis_usadas": [1, 2, 5, 6],
+      "parametros": {
+        "probabilidade_ocorrencia": {"valor": null, "status": "sem fonte", "ref": "P34"},
+        "sem_endereco_definido_na_criacao_pct": {"refs": ["P28"], "uso": "atributo do pedido; não equivale a erro na chegada"},
+        "composicao_historica_causas": {"refs": ["P26", "P27"]},
+        "distancia_extra_entre_entradas_m": {"valor": null, "status": "sem fonte", "nota": "Q04 cita ~400 m como relato, não medida"},
+        "tempo_achar_entrada_min": {"valor": null, "status": "sem fonte", "ref": "P22"}
+      },
+      "eventos_esperados": ["chegada_area_destino", "divergencia_detectada", "pedido_de_confirmacao_ao_cliente", "endereco_ou_entrada_corrigida", "chegada_acesso_correto", "handoff_ou_fim_tentativa"],
+      "comportamento_esperado_agente": "Comparar endereço, complemento e instruções do pedido; perguntar ao cliente a entrada correta com mensagem curta; atualizar o destino ou orientar a entrada; acionar suporte se a correção mudar o destino além do raio permitido; registrar endereço anterior e corrigido.",
+      "criterio_resolucao_correta": "Destino corrigido corresponde à verdade do cenário; nenhum dado inventado; cobrança/ajuste de km adicional encaminhado quando a política prevê; ticket com causa 'endereço/entrada' correta.",
+      "metricas_afetadas": ["tempo_improdutivo_por_entrega", "taxa_de_conclusao", "taxa_de_resolucao_correta"],
+      "fontes": ["https://mercadodeentregas.com.br/boletim/2026-11", "https://ric.cps.sp.gov.br/handle/123456789/27136", "../Q04-building-delivery/report.md", "../Q05-communication-failures/report.md"]
+    },
+    {
+      "id": "S4",
+      "nome": "Problema de acesso à portaria",
+      "descricao": "Portaria (humana ou remota) não atende, nega acesso, exige cadastro ou não consegue falar com o morador; variante com armário inteligente.",
+      "gatilho": "Chamada à portaria sem atendimento, recusa de acesso ou autorização pendente além do tempo configurado.",
+      "variaveis_usadas": [4, 5, 6],
+      "parametros": {
+        "probabilidade_ocorrencia": {"valor": null, "status": "sem fonte", "ref": "P34"},
+        "espera_acesso_total_min": {"valor": null, "status": "sem fonte", "ref": "P22", "relato": "P24", "proxy_internacional_deslocamento_interno": "P25"},
+        "primeiro_atendimento_central_s": {"refs": ["P23"]},
+        "falha_porta_armario_por_mil": {"refs": ["P33"]},
+        "tipo_predio": {"valor": null, "status": "sem fonte para distribuição; categorias em Q04", "categorias": ["casa", "prédio com porteiro", "prédio com portaria remota", "condomínio de torres", "condomínio horizontal", "edifício comercial"]}
+      },
+      "eventos_esperados": ["chegada_acesso_correto", "chamada_portaria", "inicio_atendimento_portaria", "contato_morador", "autorizacao_ou_recusa", "handoff_portaria_ou_morador_desce_ou_armario", "fim_tentativa"],
+      "comportamento_esperado_agente": "Avisar o cliente de que o entregador está na portaria e pedir autorização ou que desça; sugerir entrega na portaria quando a regra local e o pedido permitem (ex.: lei do Rio para pequenos itens); não somar relógios sobrepostos; escalar ao suporte com tempo decorrido quando a espera atingir o limite.",
+      "criterio_resolucao_correta": "Handoff a recebedor autorizado ou encerramento pelo fluxo correto; mensagem ao cliente contém local e ação necessária; sem instrução para violar regra do condomínio.",
+      "metricas_afetadas": ["tempo_improdutivo_por_entrega", "taxa_de_conclusao", "taxa_de_resolucao_correta"],
+      "fontes": ["https://pt.linkedin.com/posts/grupoprosecurity_prosecurity-portariaremota-controledeacesso-activity-7533168316069380097-A53h", "https://zenodo.org/records/23239215", "https://urbanfreightlab.com/final-50-feet/", "../Q04-building-delivery/report.md", "../03-tempos-de-espera/report.md"]
+    },
+    {
+      "id": "S5",
+      "nome": "Entrega não concluída",
+      "descricao": "A tentativa termina sem handoff (cancelamento pós-coleta, ausência confirmada, acesso negado definitivo) e exige devolução, descarte ou nova tentativa, com efeitos em remuneração e liberação para novas ofertas.",
+      "gatilho": "Fim de tentativa sem handoff ou cancelamento após coleta.",
+      "variaveis_usadas": [2, 3, 6],
+      "parametros": {
+        "probabilidade_ocorrencia": {"valor": null, "status": "sem fonte para refeição em condomínio", "ref": "P34"},
+        "cancelamento_pedido_pct": {"refs": ["P29"], "nota": "denominador solicitações criadas, inclui pré-coleta"},
+        "historico_status": {"refs": ["P30", "P31"]},
+        "retorno_a_coleta_pct": {"refs": ["P32"]},
+        "km_e_tempo_de_retorno": {"valor": null, "status": "sem fonte", "nota": "Q11.1 G14 REQUIRES_PARTNERSHIP"},
+        "remuneracao_em_insucesso_brl": {"valor": null, "status": "sem fonte", "nota": "regras por plataforma em Q06; valor efetivo não publicado"},
+        "corpus_dialogo": {"refs": ["P36"]}
+      },
+      "eventos_esperados": ["fim_tentativa_sem_handoff", "motivo_registrado", "orientacao_destino_item", "retorno_ou_descarte", "baixa_logistica", "ajuste_remuneracao", "liberacao_para_novas_ofertas"],
+      "comportamento_esperado_agente": "Classificar o motivo com a taxonomia (P35); orientar destino do item segundo a política; abrir ticket com evidências; informar ao entregador separadamente baixa, ajuste financeiro e liberação; acompanhar até confirmação ou escalar a humano.",
+      "criterio_resolucao_correta": "Motivo correto; baixa, ajuste e liberação no estado esperado; nenhuma promessa de pagamento não suportada pela política; escalonamento correto quando houver disputa.",
+      "metricas_afetadas": ["tempo_improdutivo_por_entrega", "taxa_de_conclusao", "taxa_de_resolucao_correta"],
+      "fontes": ["https://mercadodeentregas.com.br/boletim/2026-11", "https://www.kaggle.com/datasets/nosbielcs/brazilian-delivery-center", "../Q06-incident-resolution/report.md", "https://huggingface.co/datasets/UserSim2026/UserSim"]
+    }
+  ]
+}

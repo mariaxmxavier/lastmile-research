@@ -1,5 +1,5 @@
 {
-  "fingerprint": "13a7fce2a1797c56c3986ed2bf3e42b4fb9a1a766676141370a6c806de7c46b6",
+  "fingerprint": "8176817f0b5b1219105839137ecd9c158d890e06e475552d783a5ac2f84e5b07",
   "report": {
     "brief_capture_hooks": {
       "finished_briefs": 0,
@@ -39,7 +39,7 @@
     },
     "engine_version": "4.10.0",
     "from_cache": false,
-    "generated_at": "2026-12-14T01:48:28.614813+00:00",
+    "generated_at": "2026-12-14T05:22:42.989168+00:00",
     "mode": "config",
     "permissions": {
       "action_items": [],
@@ -204,10 +204,10 @@
       "status": "ready"
     },
     "run_evidence": {
-      "at": "2026-12-14T01:34:06.713279+00:00",
+      "at": "2026-12-14T05:22:15.770524+00:00",
       "fresh": true,
       "present": true,
-      "topic": "Tempo de espera de entregadores de aplicativo no Brasil"
+      "topic": "Comunica\u00e7\u00e3o preventiva em entregas de condom\u00ednio"
     },
     "rust_core": {
       "active": true,
@@ -332,7 +332,7 @@
       },
       "devto": {
         "active_backend": null,
-        "audit_state": "working",
+        "audit_state": "unverified",
         "backends": null,
         "detail": "",
         "fix": "",
@@ -342,13 +342,7 @@
         "pin_var": null,
         "pinned": false,
         "requires": "none (public Forem API)",
-        "run_outcome": {
-          "at": "2026-12-14T01:34:03.451904Z",
-          "detail": null,
-          "fix_hint": null,
-          "items_returned": 1,
-          "state": "ok"
-        },
+        "run_outcome": null,
         "status": "ok",
         "tier": "ok"
       },
@@ -394,13 +388,7 @@
         "pin_var": null,
         "pinned": false,
         "requires": "none (GITHUB_TOKEN or gh CLI optional)",
-        "run_outcome": {
-          "at": "2026-12-14T01:34:03.451962Z",
-          "detail": null,
-          "fix_hint": null,
-          "items_returned": 12,
-          "state": "ok"
-        },
+        "run_outcome": null,
         "status": "ok",
         "tier": "ok"
       },
@@ -416,13 +404,7 @@
         "pin_var": null,
         "pinned": false,
         "requires": "none (free Algolia API)",
-        "run_outcome": {
-          "at": "2026-12-14T01:34:03.451979Z",
-          "detail": null,
-          "fix_hint": null,
-          "items_returned": 3,
-          "state": "ok"
-        },
+        "run_outcome": null,
         "status": "ok",
         "tier": "ok"
       },
@@ -470,7 +452,7 @@
       },
       "juejin": {
         "active_backend": null,
-        "audit_state": "working",
+        "audit_state": "unverified",
         "backends": null,
         "detail": "",
         "fix": "",
@@ -480,13 +462,7 @@
         "pin_var": null,
         "pinned": false,
         "requires": "none (public Juejin web API)",
-        "run_outcome": {
-          "at": "2026-12-14T01:33:21.936140Z",
-          "detail": null,
-          "fix_hint": null,
-          "items_returned": 0,
-          "state": "no-results"
-        },
+        "run_outcome": null,
         "status": "ok",
         "tier": "ok"
       },
@@ -497,7 +473,7 @@
         "detail": "",
         "fix": "",
         "mode": "single",
-        "note": "no saved briefs yet - runs you save build this over time",
+        "note": "2 saved briefs; powers the 'From your library' block (LAST30DAYS_LIBRARY_CONTEXT=off to hide)",
         "pin_flag": null,
         "pin_var": null,
         "pinned": false,
@@ -644,13 +620,7 @@
         "pin_var": null,
         "pinned": false,
         "requires": "none (public API)",
-        "run_outcome": {
-          "at": "2026-12-14T01:33:16.808153Z",
-          "detail": null,
-          "fix_hint": null,
-          "items_returned": 0,
-          "state": "no-results"
-        },
+        "run_outcome": null,
         "status": "ok",
         "tier": "ok"
       },
@@ -736,8 +706,8 @@
         "pinned": false,
         "requires": "none (keyless web search + Arctic Shift)",
         "run_outcome": {
-          "at": "2026-12-14T01:33:59.677597Z",
-          "detail": "8 sub-requests blocked (HTTP 403); 7 sub-requests blocked (HTTP 403); host+listing+arctic served 11; listing+arctic served 10; search skipped-cached; startpage throttled; host kept 1 of 2; brave throttled; ddg throttled",
+          "at": "2026-12-14T05:22:15.714871Z",
+          "detail": "listing+arctic served 4; search skipped-cached; brave throttled; ddg throttled; startpage throttled; host kept 0 of 2; 4 sub-requests blocked (HTTP 403)",
           "fix_hint": null,
           "items_returned": 4,
           "state": "ok"
@@ -867,7 +837,7 @@
       },
       "v2ex": {
         "active_backend": null,
-        "audit_state": "working",
+        "audit_state": "unverified",
         "backends": null,
         "detail": "",
         "fix": "",
@@ -877,13 +847,7 @@
         "pin_var": null,
         "pinned": false,
         "requires": "none (public SOV2EX search and V2EX API)",
-        "run_outcome": {
-          "at": "2026-12-14T01:34:03.451938Z",
-          "detail": null,
-          "fix_hint": null,
-          "items_returned": 1,
-          "state": "ok"
-        },
+        "run_outcome": null,
         "status": "ok",
         "tier": "ok"
       },
@@ -1102,5 +1066,5 @@
     }
   },
   "schema": "last30days-doctor-cache/v1",
-  "timestamp": "2026-12-14T01:48:28.614813+00:00"
+  "timestamp": "2026-12-14T05:22:42.989168+00:00"
 }
