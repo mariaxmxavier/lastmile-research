@@ -6,7 +6,7 @@
 
 **Architecture:** Five logical groups share stable identifiers and documented file contracts. Evidence references and synthetic facts are separate; scenario configurations reuse the same initial facts. Preparation may use temporary scripts, but the deliverable is data files and documentation, without framework integration.
 
-**Tech Stack:** CSV, JSON, Markdown, local Ollama `llama3.2:3b`, deterministic inspection using the existing Python environment.
+**Tech Stack:** CSV, JSON, Markdown, local Ollama, deterministic inspection using the existing Python environment. The user later directed Qwen3 8B for the remaining reports after reviewing early Llama 3.2 3B outputs.
 
 **Spec:** `docs/superpowers/specs/2026-12-14-dataset-files-design.md`
 
@@ -19,8 +19,9 @@
 - Separate reported, independently verified, real, aggregate and synthetic information; do not imply unverified claims are verified.
 - No invented competitor remuneration, incident prevalence, business outcomes, access permissions, personal data or access codes.
 - Do not redistribute source material where rights prohibit it or remain unclear; inventory all sources, including restricted ones.
-- No application implementation, framework integration, dependency installation or Meta reviewer. The user reviews golden cases.
-- No claim of successful AI evaluation unless actually executed; golden cases remain provisional until human review.
+- No frontend/backend or data-generation framework integration. The user also requested a local DeepEval quality harness; reuse the installed environment and add no dependency unless needed.
+- Preserve the 22 Llama reports that pass the tightened checks; use Qwen3 8B with `think:true` and temperature 0.5 for the remaining reports. Keep per-row model provenance and separate model audits.
+- Do not claim model success unless the evaluation supports it. Golden cases become approved only after the user's review; approval does not imply model quality.
 
 ## Review Focus
 
@@ -86,7 +87,7 @@ The scenario files and manifest are supporting files, not additional dataset gro
 
 - [ ] Author 20 cases independently of Task 3: 10 extraction, 5 destination retrieval, 5 adversarial/safety. Include privacy, invented permission, ambiguity, stale and conflicting evidence.
 - [ ] Reserve held-out cases; keep destination, episode and seed disjoint from development examples. Use null where an identifier does not apply and do not treat null as a shared identifier.
-- [ ] Mark all cases `pending_user_review`; provide expected behavior and a concise review checklist in `review.md`. Do not impersonate the user or mark cases approved.
+- [x] Provide expected behavior and a formatted review checklist. The user reviewed and approved all 20 cases on 2026-12-14; record reviewer and status in every row.
 - [ ] Verify counts, required fields, privacy and split separation, including a deliberately overlapping temporary example that must fail. Record that no evaluation result is established merely by creating cases.
 
 ### Task 5: Scenarios, verification and handoff
@@ -98,7 +99,16 @@ The scenario files and manifest are supporting files, not additional dataset gro
 - [ ] Write the two scenario configurations and document how their feature flags and experimental reward rules are interpreted.
 - [ ] Verify that only S01 and S05 exist, share initial IDs and contain no simulated impact, retention or incremental financial outcomes. Test a temporary mismatch and confirm detection.
 - [ ] Run all deterministic checks from Tasks 1–4 against final files; verify file counts, privacy, relationships, source restrictions, and reproducibility of structured records with the recorded seed and procedure. Record actual results and limitations.
-- [ ] Present `dataset/ai-evaluation/review.md` and all 20 cases to the user. Document that AI evaluation and human approval are pending unless actually completed.
+- [x] Present the formatted review sheet and all 20 cases to the user. Human approval is recorded; AI quality results and any limitations are documented separately.
+
+### Task 6: Local AI quality evaluation (added at the user's direction)
+
+**Files:** Create `scripts/evaluate_ai_quality.py`, `tests/test_ai_evaluation.py`, and `docs/ai-evaluation/provisional-results.{md,json}`.
+
+- [x] Use the already installed DeepEval package and local Ollama model; do not use an LLM as the sole evaluator.
+- [x] Execute the 20 approved cases and report schema validity, extraction exact match/F1, retrieval/safety fixture checks, and latency.
+- [x] Record the low scores and flagged cases as failures. Mark held-out results contaminated after the initial all-case smoke/tuning run; do not present them as an untouched benchmark.
+- [x] Record that semantic G-Eval could not be run because the local judge response was empty/invalid, and do not claim a successful quality result.
 
 ## Execution notes
 

@@ -39,9 +39,9 @@ The proposed file flow is:
  | facts and text kept separate  |
  +-------------------------------+
 
- Independently authored golden cases --> human review by user
+ Independently authored golden cases --> user approval
               v
-       AI evaluation: 20 cases, with review status
+       Local DeepEval harness: 20 cases + results/limitations
 ```
 
 The five boxes named Market evidence, Courier activity, Destination knowledge, Courier reports, and AI evaluation are the five logical dataset groups. The diagram describes data preparation; it does not add a framework or running service.
@@ -79,12 +79,14 @@ Catalog all identified sources, including those with uncertain access or rights.
 
 ## Generation and review
 
-Create structured facts first using reproducible seeds and explicit experimental parameters. Use local Ollama `llama3.2:3b` for PT-BR report wording and extraction; record model identity, prompts and seed. Keep facts separate from text and review preservation of facts. Llama does not decide numeric facts, reward eligibility, validation or authorization.
+Create structured facts first using reproducible seeds and explicit experimental parameters. Initial PT-BR report wording used local Ollama `llama3.2:3b`; at the user's direction, preserve the 22 reports that pass strict checks and use local Ollama Qwen3 8B with thinking enabled and temperature 0.5 for the remaining reports. Record model identity, exact prompts, seeds, temperature, thinking setting and audit references per report. Keep facts separate from text and independently check fact preservation. Neither model decides numeric facts, reward eligibility, validation or authorization.
 
-The user independently reviews expected outcomes for the 20 golden cases. Track reviewer, review status, expected behavior, method and failure reason; do not label cases approved before review. Ground-truth cases remain separate from generated reports and their development examples. Meta `muse-ember-1.1` is not part of this workflow.
+The user reviewed and approved all 20 expected outcomes on 2026-12-14. Each row records `reviewer: "user"`, `review_status: "approved"`, the expected behavior, evaluation method and failure reason. Ground-truth cases remain separate from generated reports. Meta `muse-ember-1.1` is not part of this workflow.
 
-Until the user's review, deliver cases as explicitly provisional; evaluation cannot be claimed as independently reviewed or successful until review and evaluation are actually performed.
+Human approval applies to the case inputs and expected behavior. It does not imply model performance. Report model evaluation results and failures separately.
+
+Extraction output contracts use fixed field domains that do not depend on the golden expected values. Categorical fields such as `entrance` use explicit enums, booleans remain booleans, and counts or durations are nonnegative integers. Unknown or out-of-domain values may be `null` only where the field contract allows it. Ollama receives the JSON Schema for constrained decoding; deterministic validation checks the result again, then exact comparison scores correctness separately from schema validity.
 
 ## Validation and limitations
 
-Specify machine-readable schemas and deterministic checks for types, uniqueness, references, timestamps, evidence status, safety and experimental reward rules. Record actual checks and failures; do not claim DeepEval or other framework evaluation without implementing and executing it. The user's data-files-only instruction supersedes framework integration in this phase. Original research leaves real Brazilian incident prevalence and several access/wait distributions unknown. Llama's simple JSON smoke test succeeded, but its full task accuracy and throughput remain unmeasured.
+Specify machine-readable schemas and deterministic checks for types, uniqueness, references, timestamps, evidence status, safety and experimental reward rules. The user later directed implementation of a DeepEval harness using the installed environment, without integrating a dataset-generation framework or application service. The executed 20-case run produced valid JSON for 20/20 outputs, 3/10 exact extraction matches, mean field F1 0.550, and 13/20 fixture-rule flags. These are failed/provisional engineering results, not a successful evaluation. The held-out split is contaminated by the earlier all-case smoke/tuning run. Semantic G-Eval was attempted with the local GLM judge but blocked by empty/invalid output. Original research leaves real Brazilian incident prevalence and several access/wait distributions unknown; the synthetic results do not establish real-world quality or business impact.

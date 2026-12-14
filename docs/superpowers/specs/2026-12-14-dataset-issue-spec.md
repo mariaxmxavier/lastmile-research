@@ -43,6 +43,8 @@ Same initial facts --> S01 conventional | S05 LastMile
 22. As a maintainer, I want machine-readable contracts and deterministic checks, so that consumers can identify invalid records.
 23. As a maintainer, I want model, prompt and dataset versions recorded, so that generated reports can be traced.
 24. As a reviewer, I want actual checks and limitations documented, so that incomplete evaluation is not presented as a pass.
+25. As a reviewer, I want deterministic extraction, retrieval and safety measurements, so that model failures are visible against reviewed expected behavior.
+26. As a maintainer, I want model, prompt, seed, latency and evaluation limitations recorded, so that results can be reproduced and interpreted.
 
 ## Implementation Decisions
 
@@ -52,8 +54,8 @@ Same initial facts --> S01 conventional | S05 LastMile
 - Inventory all identified sources; retain references and metadata when redistribution is prohibited or rights remain unclear.
 - Use deterministic synthetic facts before local Llama 3.2 3B wording and extraction. Llama does not decide numeric values, reward eligibility, validation or payment authorization.
 - Use only S01 and S05 with the same synthetic initial facts. Reward rules and values are experimental.
-- The user independently reviews golden cases later. Pending cases remain provisional. Muse is not used.
-- This phase produces data files and documentation; it does not connect dataset frameworks or create application services.
+- The user approved all 20 golden cases on 2026-12-14. Case approval is separate from model performance. Muse is not used.
+- This phase produces data files, documentation and a local DeepEval harness; it does not connect dataset-generation frameworks or create application services.
 - The file contracts are the highest test seam: consumers inspect the documented fields, records, relationships, provenance and validation results. No new software seam is needed merely to wrap files.
 
 ## Testing Decisions
@@ -63,12 +65,12 @@ Same initial facts --> S01 conventional | S05 LastMile
 - Check development and held-out separation by destination, episode and seed and verify that scenario configurations share the same initial identifiers.
 - Use intentionally invalid temporary examples to confirm checks reject duplicate identifiers, missing references, unsafe content, leakage and mismatched scenario inputs.
 - Existing research inventories and the product data dictionary are prior art for provenance and domain constraints; no existing dataset pipeline test suite has been established in discovery.
-- Do not claim AI evaluation success until an evaluation has actually run; 20 reviewed cases do not establish production reliability.
+- Do not claim AI evaluation success without measured evidence; the current run flags failures and does not establish production reliability.
 
 ## Out of Scope
 
-Frontend, backend, private API integrations, framework integration in this phase, fine-tuning, production payment authorization, unsupported redistribution, simulated retention improvements, fabricated business outcomes and scenarios beyond S01 and S05.
+Frontend, backend, private API integrations, dataset-generation framework integration, fine-tuning, production payment authorization, unsupported redistribution, simulated retention improvements, fabricated business outcomes and scenarios beyond S01 and S05.
 
 ## Further Notes
 
-Brazilian per-attempt incident prevalence, real courier dialogue and several access-stage time distributions remain unverified. Local Llama passed a small structured-output smoke check; full task quality and throughput are not established. The implementation plan still requires the user's explicit approval before work starts.
+Brazilian per-attempt incident prevalence, real courier dialogue and several access-stage time distributions remain unverified. The local Llama evaluation reported 20/20 valid JSON outputs, 3/10 exact extraction matches, mean field F1 of 0.550 and 13/20 fixture-rule flags. Semantic judging was blocked; the held-out results are exploratory and contaminated. This is not production reliability evidence.
