@@ -794,10 +794,15 @@
           ]
         },
         "reviewer": {
-          "type": "null"
+          "type": "string",
+          "minLength": 1
         },
         "review_status": {
-          "const": "pending_user_review"
+          "enum": [
+            "pending_user_review",
+            "approved",
+            "revise"
+          ]
         },
         "evaluation_method": {
           "const": "human_review"

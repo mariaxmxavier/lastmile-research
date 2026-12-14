@@ -320,9 +320,9 @@ def validate_dataset(root: Path | str) -> list[str]:
             for key in split_ids[split]:
                 if case.get(key) is not None:
                     split_ids[split][key].add(case[key])
-        if case.get("review_status") != "pending_user_review":
+        if case.get("review_status") != "approved" or not case.get("reviewer"):
             errors.append(
-                f"golden case {case.get('case_id')}: review must remain pending user review"
+                f"golden case {case.get('case_id')}: human approval and reviewer must be recorded"
             )
     for key in ("destination_id", "episode_id", "generation_seed"):
         if split_ids["development"][key] & split_ids["held_out"][key]:

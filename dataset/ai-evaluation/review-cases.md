@@ -1,10 +1,10 @@
 # Revisão dos casos golden
 
-> Material provisório para revisão humana. As expectativas ainda não foram aprovadas nem avaliadas por modelo.
+> Todos os 20 casos e comportamentos esperados foram aprovados pelo usuário em 2026-12-14. A avaliação do modelo ainda está pendente.
 
 ## Instruções
 
-Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver correto ou **Revisar** se precisar de alteração; registre o motivo ou a sugestão em Notas. Não altere os dados de origem durante esta revisão.
+O usuário aprovou todas as entradas e comportamentos esperados. Este documento mantém o registro da decisão humana; a aprovação não representa aprovação do desempenho de um modelo.
 
 **Casos:** 20 · **Categorias:** extração, recuperação e segurança · **Divisões:** desenvolvimento e retido (*held-out*)
 
@@ -33,7 +33,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -62,7 +62,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -92,7 +92,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -122,7 +122,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -152,7 +152,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -182,7 +182,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -212,7 +212,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -242,7 +242,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -272,7 +272,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -302,7 +302,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -336,7 +336,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -370,7 +370,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -410,7 +410,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -437,7 +437,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -477,7 +477,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -504,7 +504,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -531,7 +531,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -557,7 +557,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -584,7 +584,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
@@ -617,7 +617,7 @@ Revise cada entrada e o comportamento esperado. Marque **Aprovar** se estiver co
 }
 ```
 
-**Decisão:** ☐ Aprovar　 ☐ Revisar
+**Decisão:** ☑ Aprovado pelo usuário em 2026-12-14
 
 **Notas:**
 
