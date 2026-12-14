@@ -1,5 +1,7 @@
 # LastMile Dataset Files Implementation Plan
 
+> **AMENDMENT (recorded 2026-12-14; the original text below is unchanged).** Task 3 and the Global Constraints that name `llama3.2:3b` or Qwen3 8B for report wording do not describe the delivered dataset. The 100 delivered reports in `dataset/courier-reports/reports.jsonl` were generated and independently reviewed by parallel category agents using model `gpt-6-luna` (generation and review), prompt `courier-pt-v4`, with 20 reports per category, 100 distinct wordings, 100 reviewed reports and 10 negative controls rejected. Sources: `dataset/courier-reports/README.md` and `dataset/manifest.json` (`report_generation`). The Llama/Qwen steps below are the superseded plan, kept as history; the Task 3 checkboxes are not ticked here.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Produce a traceable, functional dataset for the LastMile S01 and S05 scenarios and a human-reviewable golden set.

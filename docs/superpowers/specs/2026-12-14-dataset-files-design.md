@@ -1,5 +1,7 @@
 # LastMile dataset files — design for review
 
+> **AMENDMENT (recorded 2026-12-14; the original text below is unchanged).** Statements in this document that the PT-BR report wording was produced by local Ollama models (`llama3.2:3b`, and Qwen3 8B for the remaining reports) do not describe the delivered dataset. The 100 delivered reports in `dataset/courier-reports/reports.jsonl` were generated and independently reviewed by parallel category agents using model `gpt-6-luna` for both generation and review, with prompt `courier-pt-v4` (SHA-256 `53440a4fa2916352e07a37ff593c4f78a49eb9a4a96f58446c803419fd52d914`). The delivered set has 20 reports per category, 100 distinct wordings, 100 reviewed reports and 10 negative controls rejected. Sources: `dataset/courier-reports/README.md` and `dataset/manifest.json` (`report_generation`). The Llama/Qwen model split described in the Generation and review section and in the Llama evaluation figures is the earlier local-model run; it is not restated or changed here. The other rules still apply: facts are kept separate from text, no model decides numeric facts, eligibility or authorization, and reports remain unverified.
+
 ## Intent and scope
 
 Prepare a minimal set of data files to exercise the courier loyalty and collaborative intelligence MVP. This is a functional dataset, not evidence of business impact. Do not implement application services or connect dataset frameworks in this phase.

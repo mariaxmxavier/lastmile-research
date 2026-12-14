@@ -40,11 +40,20 @@ Initial structured-data check: 172 source references, 1 evidence row, 20 courier
 
 ## Deterministic validation
 
-Run from the repository root with the existing Python interpreter:
+Run from the repository root.
+
+Dataset validator (standard library only):
 
 ```powershell
 python scripts/validate_dataset.py
-python -m unittest tests/test_dataset_validation.py -v
 ```
 
-The validator reads `schemas.json` and `manifest.json`, checks CSV headers, required values, types, enums, primary and foreign keys, JSON/JSONL schema constraints, declared counts, delivery/session chronology and ownership, experimental reward consistency, report-to-fact-to-delivery links and exact claim preservation, S01/S05 initial input parity, pending golden review status, held-out split isolation, and common personal/contact data patterns in report files. It uses only the Python standard library. These checks catch known formats and invariants; they are not a general privacy detector, model quality evaluation, or human approval.
+Test suite (needs the dependencies in `requirements.txt`: requests, deepeval, langgraph>=1,<2, jsonschema>=4,<5). The last recorded full run passed 71 tests with:
+
+```powershell
+uv run --python 3.13 --with "langgraph>=1,<2" --with "jsonschema>=4,<5" --with requests --with deepeval python -m unittest discover -s tests
+```
+
+Equivalent with an installed environment: `pip install -r requirements.txt`, then `python -m unittest discover -s tests`. Tests live under `tests/` (for example `tests/dataset_validation/`); there is no single `tests/test_dataset_validation.py` file.
+
+The validator reads `schemas.json` and `manifest.json`, checks CSV headers, required values, types, enums, primary and foreign keys, JSON/JSONL schema constraints, declared counts, delivery/session chronology and ownership, experimental reward consistency, report-to-fact-to-delivery links and exact claim preservation, S01/S05 initial input parity, golden review status (all 20 cases are user approved), held-out split isolation, and common personal/contact data patterns in report files. `scripts/validate_dataset.py` uses only the Python standard library; the test suite does not (see above). These checks catch known formats and invariants; they are not a general privacy detector, model quality evaluation, or human approval.
