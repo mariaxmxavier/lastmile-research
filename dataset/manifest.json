@@ -31,13 +31,18 @@
     "golden_cases": 20
   },
   "report_generation": {
-    "model": "llama3.2:3b",
-    "seed": 20261214,
-    "prompt_version": "courier-pt-v1",
-    "model_id": "a80c4f17acd5",
-    "limitation": "Five generated wordings reused across 100 episodes",
+    "model": "gpt-6-luna",
+    "model_id": "gpt-6-luna",
+    "review_model": "gpt-6-luna",
+    "prompt_version": "courier-pt-v4",
     "details": "dataset/courier-reports/README.md",
-    "prompt_path": "courier-reports/prompts/courier-pt-v1.txt",
-    "prompt_sha256": "bb43c8dc015e3e7728a37337e2391eda078e254c15093b1fc73649d32179ab39"
+    "prompt_path": "courier-reports/prompts/courier-pt-v4.json",
+    "prompt_sha256": "53440a4fa2916352e07a37ff593c4f78a49eb9a4a96f58446c803419fd52d914",
+    "reports_per_category": 20,
+    "distinct_wordings": 100,
+    "reviewed_reports": 100,
+    "negative_controls_rejected": 10,
+    "generation_method": "parallel category agents",
+    "review_method": "independent parallel category agents"
   }
 }
